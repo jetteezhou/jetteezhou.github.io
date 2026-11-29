@@ -1,42 +1,52 @@
-main:
+featured:
+  - title: "HY-Embodied-0.5-X: Open-Source Embodied Foundation Model"
+    authors: "Primarily led model training · Tencent Robotics X Lab"
+    venue_short: "Open-Source Release"
+    year: "2026.04"
+    highlight: "No.1 on 7/10 benchmarks (edge-size)"
+    summary: "Led the \"prior validation → progressive scaling → full-scale training\" recipe and standardized reconstruction of heterogeneous embodied data."
+    hf: https://huggingface.co/tencent/HY-Embodied-0.5-X
+    code: https://github.com/Tencent-Hunyuan/HY-Embodied-0.5-X/
 
+main:
   - title: "PhysVLM-AVR: Active Visual Reasoning for Multimodal Large Language Models in Physical Environments"
     authors: <strong>Weijie Zhou</strong>, Xuantang Xiong, Yi Peng, Manli Tao, Chaoyang Zhao*, Honghui Dong, Ming Tang, Jinqiao Wang
-    conference_short: NeurIPS 2025
-    conference: 39th Conference on Neural Information Processing Systems <strong>(NeurIPS)</strong>, 2025
+    conference_short: "NeurIPS 2025"
+    conference: "39th Conference on Neural Information Processing Systems (NeurIPS), 2025"
+    summary: "Proposes a multi-round \"perceive → reason → imagine → act\" paradigm with GRPO training to strengthen spatial reasoning on embodied planning benchmarks."
     pdf: https://arxiv.org/abs/2510.21111
     code: https://github.com/jetteezhou/PhysVLM
     image: ./assets/img/physvlm-avr.png
-    notes: Accepted
-  
+    notes: "Accepted"
+
   - title: "TAIROS: An Embodied AI Platform for Robotics Applications"
     authors: Co-authored by Tencent Robotics X Lab
-    conference: Tencent Robotics X Lab Tech Report, 2025
-    conference_short: Tencent Robotics X Lab
+    conference_short: "Tech Report · 2025"
+    conference: "Tencent Robotics X Lab Technical Report, 2025"
+    summary: "An embodied AI platform for real-world robotics, deployed across 4+ offline demonstrations including the 2025 World AI Conference."
     pdf: https://cdn.tairos.tencent-cloud.com/downloads/tools/pdf/tairos.pdf
     page: https://tairos.tencent.com/
     image: ./assets/img/tairos.png
-    notes: Released
+    dark_image: true
+    notes: "Released"
 
   - title: "LightPlanner: Unleashing the Reasoning Capabilities of Lightweight Large Language Models in Task Planning"
     authors: <strong>Weijie Zhou</strong>, Manli Tao, Chaoyang Zhao*, Honghui Dong, Ming Tang, Jinqiao Wang
-    conference_short: IROS 2025
-    conference: IEEE/RSJ International Conference on Intelligent Robots and Systems <strong>(IROS)</strong>, 2025
+    conference_short: "IROS 2025"
+    conference: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2025"
+    summary: "A feedback-driven closed-loop planning framework with dynamic skill parameterization and memory for long-horizon embodied execution."
     pdf: https://arxiv.org/abs/2503.08508
     code: https://github.com/jetteezhou/LightPlanner
     image: ./assets/img/lightplanner.png
-    notes: Oral Accepted
-    # bibtex: https://class-il.mpi-inf.mpg.de/mnemonics/
-    
+    notes: "Oral"
+    highlight: true
 
   - title: "PhysVLM: Enabling Visual Language Models to Understand Robotic Physical Reachability"
     authors: <strong>Weijie Zhou</strong>, Manli Tao, Chaoyang Zhao*, Haiyun Guo, Honghui Dong, Ming Tang, Jinqiao Wang*
-    conference_short: CVPR 2025
-    conference: IEEE/CVF Conference on Computer Vision and Pattern Recognition <strong>(CVPR)</strong>, 2025
+    conference_short: "CVPR 2025"
+    conference: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025"
+    summary: "Introduces robotic physical reachability as an explicit visual representation to improve affordance reasoning while preserving general scene understanding."
     pdf: https://arxiv.org/abs/2503.08481
     code: https://github.com/jetteezhou/PhysVLM
     image: ./assets/img/physvlm.png
-    notes: Accepted
-    # page: https://class-il.mpi-inf.mpg.de/mnemonics/
-    # bibtex: https://class-il.mpi-inf.mpg.de/mnemonics/
-    
+    notes: "Accepted"

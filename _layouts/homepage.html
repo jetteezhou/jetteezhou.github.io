@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ site.title }} | {{ site.affiliation }}</title>
     <meta name="description" content="{{ site.description }}">
     {% if site.keywords %}
     <meta name="keywords" content="{{ site.keywords }}">
@@ -13,8 +12,8 @@
     {% if site.canonical %}
     <link rel="canonical" href="{{ site.canonical }}"/>
     {% endif %}
-    
-    <!-- Open Graph / Facebook -->
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ site.canonical | default: 'https://jetteezhou.github.io/' }}">
     <meta property="og:title" content="{{ site.title }} | {{ site.affiliation }}">
@@ -22,7 +21,7 @@
     {% if site.avatar %}
     <meta property="og:image" content="{{ site.canonical | default: 'https://jetteezhou.github.io/' }}{{ site.avatar }}">
     {% endif %}
-    
+
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ site.canonical | default: 'https://jetteezhou.github.io/' }}">
@@ -31,106 +30,183 @@
     {% if site.avatar %}
     <meta property="twitter:image" content="{{ site.canonical | default: 'https://jetteezhou.github.io/' }}{{ site.avatar }}">
     {% endif %}
-    
-    <!-- Author -->
+
     <meta name="author" content="{{ site.title }}">
     <meta name="robots" content="index, follow">
 
     <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
     <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+    <script defer src="./assets/js/favicon-switcher.js"></script>
 
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
-    {% if site.font == "Sans Serif" %}
-    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
-    {% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+
     {% if site.auto_dark_mode %}
     <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
     {% else %}
     <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
-    <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
     {% endif %}
-
   </head>
   <body>
-    <div class="wrapper">
-      <header>
-        
-        {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
-        {% endif %}
-
-        <h1>{{ site.title }}</h1>
-
-        {% if site.position %}
-        <position style="font-size:1.10rem;">{{ site.position }}</position>
-        <br>
-        {% endif %}
-        {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
-        <br>
-        {% endif %}
-        {% if site.email %}
-        <email>{{ site.email }}</email>
-        {% endif %}
-
-        <br>
-        <br>
-        <div class="social-icons">
-        {% if site.google_scholar %}
-        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        {% endif %}
-
-        {% if site.cv_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.cv_link }}">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-        </a>
-        {% endif %}
-
-        {% if site.github_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}">
-          <i class="fab fa-github"></i>
-        </a>
-        {% endif %}
-
-        {% if site.linkedin %}
-        <a style="margin: 0 5px 0 0" href="{{ site.linkedin }}">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        {% endif %}
-
-        {% if site.twitter %}
-        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
-          <i class="fab fa-x-twitter"></i>
-        </a>
-        {% endif %}
+    <a class="skip-link" href="#content">Skip to main content</a>
+    <div class="page-shell">
+      <header class="profile">
+        <div class="profile-top">
+          {% if site.avatar %}
+          <picture class="avatar-wrap">
+            <source srcset="{{ site.avatar | replace: '.png', '.webp' }}" type="image/webp" />
+            <img class="avatar" src="{{ site.avatar }}" alt="{{ site.title }}" width="104" height="104" fetchpriority="high" decoding="async" />
+          </picture>
+          {% endif %}
+          <div class="profile-id">
+            <h1>{{ site.title }}</h1>
+            {% if site.position %}<p class="profile-role">{{ site.position }}</p>{% endif %}
+            {% if site.affiliation %}<p class="profile-affil">{{ site.affiliation }}</p>{% endif %}
+            <p class="profile-org">Tencent Robotics X Lab · Project UP</p>
+          </div>
         </div>
-        <br>
 
+        {% if site.email %}
+        <div class="profile-email">
+          <a id="profile-email" href="mailto:{{ site.email }}" class="email-link">{{ site.email }}</a>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="profile-email" aria-label="Copy email address" title="Copy email">
+              <svg class="ico-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="ico-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+        {% endif %}
+
+        <div class="profile-links" aria-label="External profiles">
+          {% if site.google_scholar %}
+          <a class="icon-link" href="{{ site.google_scholar }}" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 12 5l10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg>
+            <span>Scholar</span>
+          </a>
+          {% endif %}
+
+          {% if site.cv_link %}
+          <a class="icon-link" href="{{ site.cv_link }}" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            <span>CV</span>
+          </a>
+          {% endif %}
+
+          {% if site.github_link %}
+          <a class="icon-link" href="{{ site.github_link }}" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+            <span>GitHub</span>
+          </a>
+          {% endif %}
+
+          {% if site.linkedin %}
+          <a class="icon-link" href="{{ site.linkedin }}" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          {% endif %}
+
+          {% if site.twitter %}
+          <a class="icon-link" href="{{ site.twitter }}" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
+            <span>X</span>
+          </a>
+          {% endif %}
+        </div>
+
+        <nav class="toc" aria-label="Page sections">
+          <a href="#about"><span class="toc-idx">01</span>About</a>
+          <a href="#news"><span class="toc-idx">02</span>News</a>
+          <a href="#publications"><span class="toc-idx">03</span>Publications</a>
+          <a href="#experience"><span class="toc-idx">04</span>Experience</a>
+          <a href="#awards"><span class="toc-idx">05</span>Awards</a>
+          <a href="#services"><span class="toc-idx">06</span>Services</a>
+        </nav>
       </header>
-      <section>
 
-      {{ content }}
-
-      <br>
-
-      {% if site.enable_footnote %}
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.</small></p>
-      {% endif %}
-
-      </section>
-      <footer>
-        
-      </footer>
+      <main class="content" id="content" tabindex="-1">
+        {{ content }}
+        <footer class="site-footer">
+          <span>{{ site.title }} · Updated 2026</span>
+        </footer>
+      </main>
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+
+    <script type="module">
+      // Scrollspy: native CSS scroll-target-group with aria-current sync, plus IntersectionObserver fallback
+      const tocLinks = [...document.querySelectorAll('.toc a')];
+      const markAria = (active) => tocLinks.forEach((a) => {
+        if (a === active) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      if (CSS.supports('scroll-target-group: auto')) {
+        const syncAria = () => markAria(document.querySelector('.toc a:target-current'));
+        syncAria();
+        document.addEventListener('scrollend', syncAria);
+      } else {
+        const sections = tocLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+        const setActive = (id) => {
+          const active = tocLinks.find((a) => a.getAttribute('href') === `#${id}`);
+          tocLinks.forEach((a) => a.classList.toggle('target-current', a === active));
+          markAria(active);
+        };
+        if (sections[0]) setActive(sections[0].id);
+        const io = new IntersectionObserver((entries) => {
+          const hit = entries.find((e) => e.isIntersecting);
+          if (hit) setActive(hit.target.id);
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach((s) => io.observe(s));
+      }
+
+      // Copy button: Invoker Commands with click fallback + accessible live-region feedback
+      const timers = new WeakMap();
+      let lastMessage = '';
+      function report(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(timers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = message; });
+        timers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 1800));
+      }
+      async function copy(button, target) {
+        const text = target.innerText.trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          report(button, true);
+        } catch {
+          report(button, false);
+        }
+      }
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (e) => {
+          if (e.command === '--copy') copy(e.source, e.target);
+        }, true);
+      } else {
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented) return;
+          const button = e.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) copy(button, target);
+        });
+      }
+    </script>
+
     {% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -141,7 +217,7 @@
       ga('send', 'pageview');
     </script>
     {% endif %}
-    
+
     <!-- Structured Data (Schema.org) -->
     <script type="application/ld+json">
     {
