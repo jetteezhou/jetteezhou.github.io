@@ -16,7 +16,7 @@
 
     {% if apex.video %}
     <div class="apex-video-wrap">
-      <video class="apex-video" controls preload="metadata" playsinline{% if apex.poster %} poster="{{ apex.poster }}"{% endif %}>
+      <video class="apex-video" width="1280" height="720" controls preload="metadata" playsinline{% if apex.poster %} poster="{{ apex.poster }}"{% endif %}>
         <source src="{{ apex.video }}" type="video/mp4" />
       </video>
     </div>
