@@ -3,69 +3,59 @@ layout: homepage
 ---
 
 <section class="sec" id="about" tabindex="-1" aria-labelledby="about-heading">
-<h2 id="about-heading">About</h2>
-<p>I am a third-year Ph.D. student jointly trained by Beijing Jiaotong University (BJTU) and the Institute of Automation, Chinese Academy of Sciences (CASIA), advised by Prof. <a href="https://nlpr.ia.ac.cn/iva/homepage/jqwang/index.htm" target="_blank" rel="noopener">Jinqiao Wang</a>, Prof. <a href="https://faculty.bjtu.edu.cn/8022/" target="_blank" rel="noopener">Honghui Dong</a>, and Dr. <a href="https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129867.html" target="_blank" rel="noopener">Chaoyang Zhao</a>. I am currently a Research Intern at Tencent Robotics X Lab under Tencent Project UP (青云计划), supervised by Dr. <a href="https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%AD%A3%E5%8F%8B" target="_blank" rel="noopener">Zhengyou Zhang</a>.</p>
-<p>My research centers on Embodied Foundation Models and World Models, with a focus on spatial reasoning, embodied cognition, and physical intelligence for robotic perception, planning, and long-horizon interaction.</p>
-<ul class="topic-list" aria-label="Research interests">
-  <li>Embodied Foundation Models</li>
-  <li>World Models</li>
-  <li>Spatial Reasoning</li>
-  <li>Physical Intelligence</li>
-</ul>
+  <h2 id="about-heading">About</h2>
+  <p>I am a fourth-year Ph.D. student in a joint program between Beijing Jiaotong University (BJTU) and the Institute of Automation, Chinese Academy of Sciences (CASIA), advised by Prof. <a href="https://nlpr.ia.ac.cn/iva/homepage/jqwang/index.htm" target="_blank" rel="noopener">Jinqiao Wang</a>, Prof. <a href="https://faculty.bjtu.edu.cn/8022/" target="_blank" rel="noopener">Honghui Dong</a>, and Dr. <a href="https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129867.html" target="_blank" rel="noopener">Chaoyang Zhao</a>. At <strong>Tencent Robotics X Lab</strong> (Project UP <span class="nowrap">/ 青云计划</span>, supervised by Dr. <a href="https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%AD%A3%E5%8F%8B" target="_blank" rel="noopener">Zhengyou Zhang</a>), I serve as <strong>Project Leader and First Contributor of Hy-Embodied-Apexio-1.0</strong> and previously led the training of the open-source <strong>HY-Embodied-0.5-X</strong>.</p>
+  <p>Having worked across embodied cognition (planning, physical reachability, active visual reasoning, and multimodal pre-training) alongside real-robot deployment and UMI data pipelines, my work—starting with <strong>Hy-Embodied-Apexio-1.0</strong>—now focuses on <strong>hierarchical, multi-timescale embodied models</strong>: co-training on-demand multimodal cognition with an always-on flow-matching world–action core for continuous physical autonomy.</p>
 </section>
 
-<section class="sec" id="news" tabindex="-1" aria-labelledby="news-heading">
-<h2 id="news-heading">News</h2>
-<ol class="news-list">
-  <li>
-  <time datetime="2026-04">2026.04</time>
-  <div>Primarily led the training of <a href="https://huggingface.co/tencent/HY-Embodied-0.5-X" target="_blank" rel="noopener">HY-Embodied-0.5-X</a> (<a href="https://github.com/Tencent-Hunyuan/HY-Embodied-0.5-X/" target="_blank" rel="noopener">GitHub</a>), ranking No.1 on 7/10 embodied benchmarks among edge-size models.</div>
-  </li>
-  <li>
-  <time datetime="2026-03">2026.03</time>
-  <div>Selected for Tencent Project UP (腾讯青云计划).</div>
-  </li>
-  <li>
-  <time datetime="2025-12">2025.12</time>
-  <div>Awarded Outstanding Intern (2025 H2) at Tencent Robotics X Lab.</div>
-  </li>
-  <li>
-  <time datetime="2025-09">2025.09</time>
-  <div><strong>PhysVLM-AVR</strong> accepted to NeurIPS 2025.</div>
-  </li>
-  <li>
-  <time datetime="2025-08">2025.08</time>
-  <div>Released the <strong>TAIROS</strong> technical report with Tencent Robotics X Lab.</div>
-  </li>
-  <li>
-  <time datetime="2025-07">2025.07</time>
-  <div>Awarded Outstanding Intern (2025 H1) at Tencent Robotics X Lab.</div>
-  </li>
-  <li>
-  <time datetime="2025-06">2025.06</time>
-  <div><strong>LightPlanner</strong> accepted to IROS 2025 (Oral).</div>
-  </li>
-  <li>
-  <time datetime="2025-02">2025.02</time>
-  <div><strong>PhysVLM</strong> accepted to CVPR 2025.</div>
-  </li>
-</ol>
+<section class="sec" id="research-line" tabindex="-1" aria-labelledby="arc-heading">
+  <h2 id="arc-heading">Research Line</h2>
+  <p class="arc-intro">Two parallel threads—embodied cognition and robot policy systems—converging into hierarchical, multi-timescale autonomy in <strong>Hy-Embodied-Apexio-1.0</strong>.</p>
+
+  {% assign rl = site.data.publications.research_line %}
+  <div class="arc-map">
+    <div class="arc-tracks">
+      <div class="arc-row">
+        <span class="arc-lane">Cognition</span>
+        <div class="arc-chain">
+          {% for n in rl.brain %}
+          <a class="arc-node" href="{{ n.target }}">
+            <span class="arc-node-title">{{ n.label }}</span>
+            <span class="arc-node-sub">{{ n.sub }}</span>
+          </a>
+          {% unless forloop.last %}<span class="arc-arrow" aria-hidden="true">→</span>{% endunless %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="arc-row">
+        <span class="arc-lane">Policy &amp; Systems</span>
+        <div class="arc-chain">
+          {% for n in rl.systems %}
+          <a class="arc-node" href="{{ n.target }}">
+            <span class="arc-node-title">{{ n.label }}</span>
+            <span class="arc-node-sub">{{ n.sub }}</span>
+          </a>
+          {% unless forloop.last %}<span class="arc-arrow" aria-hidden="true">→</span>{% endunless %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="arc-merge">
+      <span class="arc-merge-label">Now ↳</span>
+      <a class="arc-node arc-node-capstone" href="{{ rl.convergence.target }}">
+        <span class="arc-capstone-top">
+          <span class="arc-node-title">{{ rl.convergence.label }}</span>
+          <span class="meta-mono">{{ rl.convergence.year }}</span>
+        </span>
+        <span class="arc-node-sub">{{ rl.convergence.sub }}</span>
+      </a>
+    </div>
+  </div>
 </section>
 
 {% include_relative _includes/publications.md %}
-
-<section class="sec sec-compact" aria-labelledby="other-pub-heading">
-<h3 id="other-pub-heading" class="sub-heading">Other Publications</h3>
-<div class="entry-list">
-  <div class="entry-row">
-  <span class="entry-date">2023</span>
-  <div class="entry-body">
-  <div class="entry-title">Wind turbine actual defects detection based on visible and infrared image fusion</div>
-  <div class="entry-sub"><strong>Weijie Zhou</strong>, Zijun Wang, Minshu Zhang, Liwen Wang · IEEE Transactions on Instrumentation and Measurement (IEEE TIM)</div>
-  </div>
-  </div>
-</div>
-</section>
 
 <section class="sec" id="writing" tabindex="-1" aria-labelledby="writing-heading">
 <h2 id="writing-heading">Writing</h2>
@@ -82,82 +72,88 @@ layout: homepage
 </section>
 
 <section class="sec" id="experience" tabindex="-1" aria-labelledby="exp-heading">
-<h2 id="exp-heading">Experience</h2>
-<div class="exp-list">
-  <article class="exp-item">
-  <div class="exp-head">
-  <span class="entry-date">2026.03 – Present</span>
-  <div>
-  <h3 class="exp-org">Tencent Robotics X Lab <span class="exp-role">Research Intern · Project UP</span></h3>
-  <div class="exp-loc">Shenzhen</div>
-  </div>
-  </div>
-  <ul class="exp-bullets">
-  <li>Research on embodied foundation models, world models, and large-scale multimodal training for real-world robotic agents.</li>
-  </ul>
-  </article>
+  <h2 id="exp-heading">Experience</h2>
+  <div class="exp-list">
+    <article class="exp-item">
+      <div class="exp-head">
+        <span class="entry-date">2026.03 – Present</span>
+        <div>
+          <h3 class="exp-org">Tencent Robotics X Lab <span class="exp-role">Research Intern · Project UP</span></h3>
+          <div class="exp-loc">Shenzhen</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li><strong>Hy-Embodied-Apexio-1.0 (Project Leader &amp; First Contributor):</strong> Led a cross-functional team from pre-training a 0.47B–3.26B flow-matching world–action family (30.6k h) to 30-minute reset-free continuous operation on AgiBot G2.</li>
+        <li><strong>HY-Embodied-0.5-X (Training Lead):</strong> Designed the standardized heterogeneous data pipeline and progressive scaling recipe through public open-source release.</li>
+      </ul>
+    </article>
 
-  <article class="exp-item">
-  <div class="exp-head">
-  <span class="entry-date">2025.03 – 2025.10</span>
-  <div>
-  <h3 class="exp-org">Tencent Robotics X Lab <span class="exp-role">Research Intern</span></h3>
-  <div class="exp-loc">Shenzhen</div>
-  </div>
-  </div>
-  <ul class="exp-bullets">
-  <li><strong>TAIROS AI Platform:</strong> Co-developed an embodied AI platform for robotics applications, deployed at 4+ offline events including the 2025 World AI Conference.</li>
-  <li><strong>Multi-Agent Shared Memory Reasoning:</strong> Designed a streaming perception and on-demand reconstruction memory system enabling multi-agent long-horizon reasoning without pre-built maps.</li>
-  </ul>
-  </article>
+    <article class="exp-item">
+      <div class="exp-head">
+        <span class="entry-date">2025.03 – 2025.10</span>
+        <div>
+          <h3 class="exp-org">Tencent Robotics X Lab <span class="exp-role">Research Intern</span></h3>
+          <div class="exp-loc">Shenzhen</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li><strong>Real-Robot Platform Deployment (TAIROS):</strong> Integrated embodied planning onto Unitree G1 and Tencent Xiaowu ROS stacks across 4+ live public events including WAIC 2025.</li>
+        <li><strong>Map-Free Multi-Agent Memory:</strong> Built a streaming perception and on-demand spatiotemporal keyframe cloud memory supporting asynchronous long-horizon multi-agent reasoning.</li>
+      </ul>
+    </article>
 
-  <article class="exp-item">
-  <div class="exp-head">
-  <span class="entry-date">2024.11 – 2025.03</span>
-  <div>
-  <h3 class="exp-org">CASIA Foundation Model Research Center <span class="exp-role">Research Assistant</span></h3>
-  <div class="exp-loc">Beijing</div>
+    <article class="exp-item" id="exp-casia-umi">
+      <div class="exp-head">
+        <span class="entry-date">2024.11 – 2025.03</span>
+        <div>
+          <h3 class="exp-org">CASIA Foundation Model Research Center <span class="exp-role">Research Assistant</span></h3>
+          <div class="exp-loc">Beijing</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li><strong>Teleoperation + UMI Dual Data Rig:</strong> Led mechanical, software, and calibration design achieving 1.5 mm RMS positioning error, &lt;100 ms latency, and 1/3 lower build cost; deployed across 3 institutions in Beijing and Foshan for VLA/WAM data collection.</li>
+      </ul>
+    </article>
   </div>
-  </div>
-  <ul class="exp-bullets">
-  <li><strong>Teleoperation + UMI Data Collection System:</strong> Led system architecture and hardware-software integration for a dual-use teleoperation and data collection platform, achieving 1.5 mm RMS positioning error, end-to-end latency under 100 ms, and deployment across 3 institutions.</li>
-  </ul>
-  </article>
-</div>
 </section>
 
-<section class="sec" id="awards" tabindex="-1" aria-labelledby="awards-heading">
-<h2 id="awards-heading">Selected Awards</h2>
-<div class="entry-list">
-  <div class="entry-row">
-  <span class="entry-date">2025</span>
-  <div class="entry-body">
-  <div class="entry-title">Outstanding Intern (2025 H2 &amp; H1)</div>
-  <div class="entry-sub">Tencent Robotics X Lab</div>
+<section class="sec" id="honors" tabindex="-1" aria-labelledby="honors-heading">
+  <h2 id="honors-heading">Selected Honors</h2>
+  <div class="entry-list">
+    <div class="entry-row">
+      <span class="entry-date">2026</span>
+      <div class="entry-body">
+        <div class="entry-title">Tencent Project UP <span class="nowrap">(腾讯青云计划)</span></div>
+        <div class="entry-sub">Top-tier research talent fellowship at Tencent</div>
+      </div>
+    </div>
+    <div class="entry-row">
+      <span class="entry-date">2025–2026</span>
+      <div class="entry-body">
+        <div class="entry-title">Outstanding Intern (2026 H1, 2025 H2 &amp; H1)</div>
+        <div class="entry-sub">Tencent Robotics X Lab</div>
+      </div>
+    </div>
+    <div class="entry-row">
+      <span class="entry-date">2025</span>
+      <div class="entry-body">
+        <div class="entry-title">Academic Scholarship &amp; Merit Student</div>
+        <div class="entry-sub">Beijing Jiaotong University</div>
+      </div>
+    </div>
+    <div class="entry-row">
+      <span class="entry-date">2024</span>
+      <div class="entry-body">
+        <div class="entry-title">Featured in CCTV 2024 Top 10 Science News</div>
+        <div class="entry-sub">Embodied task planning on CASIA Q-series humanoid robot (LightPlanner)</div>
+      </div>
+    </div>
+    <div class="entry-row">
+      <span class="entry-date">2024</span>
+      <div class="entry-body">
+        <div class="entry-title">3rd Place, Embodied Large Model Track</div>
+        <div class="entry-sub">Zhongguancun Bionic Robot Competition</div>
+      </div>
+    </div>
   </div>
-  </div>
-  <div class="entry-row">
-  <span class="entry-date">2025</span>
-  <div class="entry-body">
-  <div class="entry-title">Academic Scholarship and Merit Student</div>
-  <div class="entry-sub">Beijing Jiaotong University</div>
-  </div>
-  </div>
-  <div class="entry-row">
-  <span class="entry-date">2024</span>
-  <div class="entry-body">
-  <div class="entry-title">3rd Place, Embodied Large Model Track</div>
-  <div class="entry-sub">Zhongguancun Bionic Robot Competition</div>
-  </div>
-  </div>
-  <div class="entry-row">
-  <span class="entry-date">2022</span>
-  <div class="entry-body">
-  <div class="entry-title">Silver Medal</div>
-  <div class="entry-sub">Kaggle</div>
-  </div>
-  </div>
-</div>
 </section>
-
-{% include_relative _includes/services.md %}

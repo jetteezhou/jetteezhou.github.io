@@ -1,52 +1,139 @@
-featured:
-  - title: "HY-Embodied-0.5-X: Open-Source Embodied Foundation Model"
-    authors: "Primarily led model training · Tencent Robotics X Lab"
-    venue_short: "Open-Source Release"
-    year: "2026.04"
-    highlight: "No.1 on 7/10 benchmarks (edge-size)"
-    summary: "Led the \"prior validation → progressive scaling → full-scale training\" recipe and standardized reconstruction of heterogeneous embodied data."
-    hf: https://huggingface.co/tencent/HY-Embodied-0.5-X
-    code: https://github.com/Tencent-Hunyuan/HY-Embodied-0.5-X/
+# Research Line Schematic:
+# 2023–2026.04 built foundations in embodied cognition and real-robot systems;
+# starting with Hy-Embodied-Apexio-1.0, research centers on hierarchical, multi-timescale embodied models.
+research_line:
+  brain:
+    - label: "LightPlanner"
+      sub: "Closed-loop planning"
+      target: "#pub-lightplanner"
+    - label: "PhysVLM"
+      sub: "Physical reachability"
+      target: "#pub-physvlm"
+    - label: "PhysVLM-AVR"
+      sub: "Active RL reasoning"
+      target: "#pub-physvlm-avr"
+    - label: "HY-Embodied-0.5-X"
+      sub: "Embodied VLM"
+      target: "#pub-hy-embodied"
+  systems:
+    - label: "Teleop + UMI Rig"
+      sub: "1.5 mm manipulation data"
+      target: "#exp-casia-umi"
+    - label: "TAIROS"
+      sub: "Real-robot deployment"
+      target: "#pub-tairos"
+    - label: "Flow-Matching Policy"
+      sub: "30.6k h · 100-D action"
+      target: "#pub-hy-embodied-apexio-1-0"
+  convergence:
+    label: "Hy-Embodied-Apexio-1.0"
+    sub: "On-Demand Cognition (Sys2 / Cached Sys1) ↔ Always-On ≥15 Hz Flow-Matching World–Action Policy"
+    year: "2026.12 – Present"
+    target: "#pub-hy-embodied-apexio-1-0"
 
+# Flagship latest work (Insight = crisp mechanism; Result = verified quantitative proof, zero repetition)
+apexio:
+  id: "pub-hy-embodied-apexio-1-0"
+  title: "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations"
+  authors: "<strong>Weijie Zhou*</strong> (Project Leader &amp; First Contributor), He Zhang*, Yuyang Zhang, Zibo Zhang, Chengwei Zhu, Yufei Huang, Zeyu Huang, ..., Zhengyou Zhang"
+  venue_short: "Technical Report"
+  year: "2026.12"
+  highlight: "Project Leader & First Contributor"
+  insight: "Rather than running a VLM inside the control loop or waking it on fixed clocks, Hy-Embodied-Apexio-1.0 co-trains an on-demand cognition tier (Sys2 and cached HY-Embodied-0.5 Sys1) with an always-on ≥15 Hz flow-matching world–action core (PerAction)—letting goal-isolated physical surprise decide when to think."
+  result: "Pre-trained a 0.47B–3.26B flow-matching world–action family from scratch on 30.6k effective hours of cross-embodiment robot and human UMI data (100-D whole-body state–action space, 7.8–28.1 ms latency). Deterministic intent queries lift RoboTwin 2.0 C2R by +12.0 pp over joint patch flow, scaling cached Sys1 (35M → 4B) adds +20.4 pp C2R at zero latency cost, and internal prediction-error and progress signals drive 76% of Sys2 calls with only 5% empty-scene triggers."
+  metrics_line: "95% continuous success · −74% Sys2 tokens · 83.3% real-robot (+16.6 pp) · 87.4% C2C"
+  pdf: "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0/blob/main/docs/Hy-Embodied-Apexio-1.0.pdf"
+  code: "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0"
+  hf: "https://huggingface.co/collections/tencent/hy-embodied-apexio-10"
+  blog: "/blog/apexio-1-0/"
+  modelscope: ""
+  figures:
+    - id: "fig2"
+      tab: "Architecture"
+      title: "Fig. 2 · Stratified Multi-Timescale Architecture"
+      image: "./assets/img/apexio-fig2.png"
+      caption: "Top-down delegation (Cognition-Sys2 → cached Cognition-Sys1 goal tokens → ≥15 Hz PerAction) paired with bottom-up Event & Reflex escalation."
+    - id: "fig3"
+      tab: "MoT Core"
+      title: "Fig. 3 · Token-Level Latent MoT PerAction Core"
+      image: "./assets/img/apexio-fig3.png"
+      caption: "Goal-blind Perception, goal-conditioned Action (64 deterministic intent queries), and goal-isolated Prediction sharing one online KV cache."
+    - id: "fig6"
+      tab: "Prediction"
+      title: "Fig. 6 · Latent Consequence Prediction & Error Localization"
+      image: "./assets/img/apexio-fig7.png"
+      caption: "1-step (1.0 s) forecasts absorb ego-motion (0.32×–0.48× MSE vs. copy) while localizing entering bystanders and anomalies with 0.0 goal leakage."
+    - id: "fig8"
+      tab: "Real-Robot"
+      title: "Fig. 8 · AgiBot G2 Real-Robot Subtasks"
+      image: "./assets/img/apexio-fig9.png"
+      caption: "83.3% average bimanual manipulation success (95% Put cup, 100% Wipe stain, 55% Tidy box), outperforming π0.5 by +16.6 pp."
+
+# Prior core works that built the Cognition & Systems foundations leading into Hy-Embodied-Apexio-1.0
 main:
-  - title: "PhysVLM-AVR: Active Visual Reasoning for Multimodal Large Language Models in Physical Environments"
-    authors: <strong>Weijie Zhou</strong>, Xuantang Xiong, Yi Peng, Manli Tao, Chaoyang Zhao*, Honghui Dong, Ming Tang, Jinqiao Wang
+  - id: "pub-hy-embodied"
+    title: "HY-Embodied-0.5-X: Open-Source Embodied Foundation Model"
+    authors: "<strong>Weijie Zhou</strong> (Primarily led training &amp; open-source release) · Tencent Robotics X Lab &amp; Hunyuan"
+    conference_short: "Open-Source · 2026.04"
+    conference: "Tencent Robotics X & Hunyuan Open-Source Release, 2026"
+    notes: "No.1 on 7/10 benchmarks"
+    highlight: true
+    bridge: "↑ Co-trained directly as the default cached Cognition-Sys1 inside Hy-Embodied-Apexio-1.0"
+    insight: "Standardizing heterogeneous embodied data under a prior-validated, progressive scaling recipe yields an edge-size VLM strong enough to anchor downstream motor control."
+    result: "Ranked #1 among edge-size models on 7/10 embodied benchmarks (planning, spatial reasoning, QA, visual grounding, and trajectory understanding)."
+    hf: "https://huggingface.co/tencent/HY-Embodied-0.5-X"
+    code: "https://github.com/Tencent-Hunyuan/HY-Embodied-0.5-X/"
+
+  - id: "pub-physvlm-avr"
+    title: "PhysVLM-AVR: Active Visual Reasoning for Multimodal Large Language Models in Physical Environments"
+    authors: "<strong>Weijie Zhou*</strong>, Xuantang Xiong*, Yi Peng, Manli Tao, Chaoyang Zhao*, Honghui Dong, Ming Tang, Jinqiao Wang"
     conference_short: "NeurIPS 2025"
     conference: "39th Conference on Neural Information Processing Systems (NeurIPS), 2025"
-    summary: "Proposes a multi-round \"perceive → reason → imagine → act\" paradigm with GRPO training to strengthen spatial reasoning on embodied planning benchmarks."
-    pdf: https://arxiv.org/abs/2510.21111
-    code: https://github.com/jetteezhou/PhysVLM
-    image: ./assets/img/physvlm-avr.png
-    notes: "Accepted"
+    notes: "First Author"
+    bridge: "↑ Active embodied reasoning priors scaled into HY-Embodied-0.5-X"
+    insight: "Static single-view VLMs break down under occlusion and partial observability—interleaving multi-turn perception, imagination, and action via multimodal GRPO turns passive recognition into active embodied reasoning."
+    result: "Outperforms Gemini-3.0 Pro by +6.0% in visual understanding and +11.7% in spatial reasoning on the AI2Thor Embodied Planning Benchmark; integrated as the visual exploration module of TAIROS-Planning."
+    pdf: "https://arxiv.org/abs/2510.21111"
+    code: "https://github.com/jetteezhou/PhysVLM"
+    image: "./assets/img/physvlm-avr.png"
 
-  - title: "TAIROS: An Embodied AI Platform for Robotics Applications"
-    authors: Co-authored by Tencent Robotics X Lab
+  - id: "pub-tairos"
+    title: "TAIROS: An Embodied AI Platform for Robotics Applications"
+    authors: "Co-authored by Tencent Robotics X Lab &amp; Futian Laboratory"
     conference_short: "Tech Report · 2025"
     conference: "Tencent Robotics X Lab Technical Report, 2025"
-    summary: "An embodied AI platform for real-world robotics, deployed across 4+ offline demonstrations including the 2025 World AI Conference."
-    pdf: https://cdn.tairos.tencent-cloud.com/downloads/tools/pdf/tairos.pdf
-    page: https://tairos.tencent.com/
-    image: ./assets/img/tairos.png
+    notes: "4+ Live Deployments"
+    bridge: "↑ Live platform latency and monitoring friction motivated multi-timescale decoupling in Hy-Embodied-Apexio-1.0"
+    insight: "Rigid map-first pipelines stall in dynamic public venues—combining streaming perception with on-demand spatiotemporal keyframe memory bridges lab reasoning models to map-free, multi-agent robotic operation."
+    result: "Deployed on Unitree G1 and Tencent Xiaowu robots across 4+ live offline events, including the 2025 World AI Conference (WAIC)."
+    pdf: "https://cdn.tairos.tencent-cloud.com/downloads/tools/pdf/tairos.pdf"
+    page: "https://tairos.tencent.com/"
+    image: "./assets/img/tairos.png"
     dark_image: true
-    notes: "Released"
 
-  - title: "LightPlanner: Unleashing the Reasoning Capabilities of Lightweight Large Language Models in Task Planning"
-    authors: <strong>Weijie Zhou</strong>, Manli Tao, Chaoyang Zhao*, Honghui Dong, Ming Tang, Jinqiao Wang
-    conference_short: "IROS 2025"
-    conference: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2025"
-    summary: "A feedback-driven closed-loop planning framework with dynamic skill parameterization and memory for long-horizon embodied execution."
-    pdf: https://arxiv.org/abs/2503.08508
-    code: https://github.com/jetteezhou/LightPlanner
-    image: ./assets/img/lightplanner.png
-    notes: "Oral"
-    highlight: true
-
-  - title: "PhysVLM: Enabling Visual Language Models to Understand Robotic Physical Reachability"
-    authors: <strong>Weijie Zhou</strong>, Manli Tao, Chaoyang Zhao*, Haiyun Guo, Honghui Dong, Ming Tang, Jinqiao Wang*
+  - id: "pub-physvlm"
+    title: "PhysVLM: Enabling Visual Language Models to Understand Robotic Physical Reachability"
+    authors: "<strong>Weijie Zhou</strong>, Manli Tao, Chaoyang Zhao*, Haiyun Guo, Honghui Dong, Ming Tang, Jinqiao Wang*"
     conference_short: "CVPR 2025"
     conference: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025"
-    summary: "Introduces robotic physical reachability as an explicit visual representation to improve affordance reasoning while preserving general scene understanding."
-    pdf: https://arxiv.org/abs/2503.08481
-    code: https://github.com/jetteezhou/PhysVLM
-    image: ./assets/img/physvlm.png
-    notes: "Accepted"
+    notes: "First Author"
+    bridge: "↑ Static physical self-awareness extended into active exploration and live robot platforms"
+    insight: "Language planners fail physically because standard VLMs cannot judge what a robot's own kinematics can reach—projecting unified manipulator reachability directly into depth space gives VLMs explicit physical self-awareness without degrading general vision."
+    result: "Improves physical reachability accuracy by +18.2% over GPT-4o-mini while preserving open-world visual understanding."
+    pdf: "https://arxiv.org/abs/2503.08481"
+    code: "https://github.com/jetteezhou/PhysVLM"
+    image: "./assets/img/physvlm.png"
+
+  - id: "pub-lightplanner"
+    title: "LightPlanner: Unleashing the Reasoning Capabilities of Lightweight Large Language Models in Task Planning"
+    authors: "<strong>Weijie Zhou</strong>, Manli Tao, Chaoyang Zhao*, Honghui Dong, Ming Tang, Jinqiao Wang"
+    conference_short: "IROS 2025"
+    conference: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2025"
+    notes: "Oral · First Author"
+    highlight: true
+    bridge: "↑ Closed-loop planning exposed the need for explicit robotic physical boundaries"
+    insight: "Open-loop LLM plans drift on long-horizon manipulation, yet giant models are too slow on edge robots—pairing hierarchical closed-loop feedback with dynamic skill parameterization and a feedback memory bank unlocks reliable planning in lightweight LLMs."
+    result: "Beats ReAct by +14.9% on complex tabletop planning; deployed on CASIA's Q-series humanoid robot and featured in CCTV's 2024 Top 10 Science News."
+    pdf: "https://arxiv.org/abs/2503.08508"
+    code: "https://github.com/jetteezhou/LightPlanner"
+    image: "./assets/img/lightplanner.png"

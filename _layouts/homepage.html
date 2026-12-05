@@ -40,7 +40,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 
     {% if site.auto_dark_mode %}
     <link rel="stylesheet" href="./assets/css/style.css">
@@ -106,43 +106,41 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
             <span>Writing</span>
           </a>
-
-          {% if site.linkedin %}
-          <a class="icon-link" href="{{ site.linkedin }}" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg>
-            <span>LinkedIn</span>
-          </a>
-          {% endif %}
-
-          {% if site.twitter %}
-          <a class="icon-link" href="{{ site.twitter }}" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
-            <span>X</span>
-          </a>
-          {% endif %}
         </div>
 
         <nav class="toc" aria-label="Page sections">
           <a href="#about"><span class="toc-idx">01</span>About</a>
-          <a href="#news"><span class="toc-idx">02</span>News</a>
+          <a href="#research-line"><span class="toc-idx">02</span>Research Line</a>
           <a href="#publications"><span class="toc-idx">03</span>Publications</a>
           <a href="#writing"><span class="toc-idx">04</span>Writing</a>
           <a href="#experience"><span class="toc-idx">05</span>Experience</a>
-          <a href="#awards"><span class="toc-idx">06</span>Awards</a>
-          <a href="#services"><span class="toc-idx">07</span>Services</a>
+          <a href="#honors"><span class="toc-idx">06</span>Honors</a>
         </nav>
       </header>
 
       <main class="content" id="content" tabindex="-1">
         {{ content }}
         <footer class="site-footer">
-          <span>{{ site.title }} · Updated 2026</span>
+          <span>{{ site.title }} · Updated Dec 2026</span>
         </footer>
       </main>
     </div>
 
+    <dialog id="fig-lightbox" class="fig-dialog" closedby="any" aria-labelledby="fig-dialog-title">
+      <div class="fig-dialog-shell">
+        <div class="fig-dialog-bar">
+          <h3 id="fig-dialog-title" class="fig-dialog-title">Figure</h3>
+          <form method="dialog">
+            <button type="submit" class="fig-dialog-close" aria-label="Close figure preview">Close</button>
+          </form>
+        </div>
+        <div class="fig-dialog-stage" id="fig-dialog-stage"></div>
+        <p id="fig-dialog-caption" class="fig-dialog-caption"></p>
+      </div>
+    </dialog>
+
     <script type="module">
-      // Scrollspy: native CSS scroll-target-group with aria-current sync, plus IntersectionObserver fallback
+      // 1. Scrollspy: native scroll-target-group with aria-current sync + IntersectionObserver fallback
       const tocLinks = [...document.querySelectorAll('.toc a')];
       const markAria = (active) => tocLinks.forEach((a) => {
         if (a === active) a.setAttribute('aria-current', 'true');
@@ -167,7 +165,7 @@
         sections.forEach((s) => io.observe(s));
       }
 
-      // Copy button: Invoker Commands with click fallback + accessible live-region feedback
+      // 2. Copy button: Invoker Commands with click fallback + accessible live-region feedback
       const timers = new WeakMap();
       let lastMessage = '';
       function report(button, ok) {
@@ -211,6 +209,98 @@
           if (target) copy(button, target);
         });
       }
+
+      // 3. Apexio figure switcher: focusgroup + hidden="until-found" + beforematch + keyboard fallback
+      const figTabsRoot = document.querySelector('[data-fig-tabs]');
+      if (figTabsRoot) {
+        const tablist = figTabsRoot.querySelector('[data-tablist]');
+        const tabs = [...tablist.querySelectorAll('button[role="tab"]')];
+        const panels = [...figTabsRoot.querySelectorAll('[role="tabpanel"]')];
+
+        const selectTab = (selected, moveFocus = false) => {
+          const panelId = selected.dataset.panel;
+          tabs.forEach((tab) => {
+            const isSelected = tab === selected;
+            tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            tab.toggleAttribute('focusgroupstart', isSelected);
+            if (!('focusGroup' in HTMLElement.prototype)) tab.tabIndex = isSelected ? 0 : -1;
+          });
+          panels.forEach((panel) => {
+            if (panel.id === panelId) panel.removeAttribute('hidden');
+            else panel.hidden = 'until-found';
+          });
+          if (moveFocus) selected.focus();
+        };
+
+        if (!('focusGroup' in HTMLElement.prototype)) {
+          tabs.forEach((tab) => { tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1; });
+        }
+        tablist.addEventListener('click', (e) => {
+          const tab = e.target.closest('button[role="tab"]');
+          if (tab) selectTab(tab);
+        });
+        tablist.addEventListener('keydown', (e) => {
+          const idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next !== -1) { e.preventDefault(); selectTab(tabs[next], true); }
+        });
+        figTabsRoot.addEventListener('beforematch', (e) => {
+          const panel = e.target.closest('[role="tabpanel"]');
+          const match = panel && tabs.find((t) => t.dataset.panel === panel.id);
+          if (match) selectTab(match);
+        });
+      }
+
+      // 4. Research-line node click -> gentle highlight on target entry
+      document.querySelectorAll('.arc-node').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetId = link.getAttribute('href')?.slice(1);
+          const target = targetId && document.getElementById(targetId);
+          if (!target) return;
+          target.classList.remove('is-flash');
+          void target.offsetWidth;
+          target.classList.add('is-flash');
+          setTimeout(() => target.classList.remove('is-flash'), 1600);
+        });
+      });
+
+      // 5. Native figure lightbox (<dialog closedby="any"> + Safari fallback)
+      const dialog = document.getElementById('fig-lightbox');
+      const dialogStage = document.getElementById('fig-dialog-stage');
+      const dialogTitle = document.getElementById('fig-dialog-title');
+      const dialogCaption = document.getElementById('fig-dialog-caption');
+
+      if (dialog && dialogStage) {
+        document.addEventListener('click', (e) => {
+          const trigger = e.target.closest('[data-lightbox-src]');
+          if (!trigger) return;
+          e.preventDefault();
+          const img = document.createElement('img');
+          img.src = trigger.dataset.lightboxSrc;
+          img.alt = trigger.dataset.lightboxTitle || 'Paper figure';
+          dialogStage.replaceChildren(img);
+          dialogTitle.textContent = trigger.dataset.lightboxTitle || 'Figure';
+          dialogCaption.textContent = trigger.dataset.lightboxCaption || '';
+          dialog.showModal();
+        });
+        dialog.addEventListener('close', () => dialogStage.replaceChildren());
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            const inside = (
+              rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX && event.clientX <= rect.left + rect.width
+            );
+            if (!inside) dialog.close();
+          });
+        }
+      }
     </script>
 
     {% if site.google_analytics %}
@@ -241,10 +331,8 @@
       "image": "{{ site.canonical | default: 'https://jetteezhou.github.io/' }}{{ site.avatar }}",
       {% endif %}
       "sameAs": [
-        {% if site.google_scholar %}"{{ site.google_scholar }}"{% if site.github_link or site.linkedin or site.twitter %},{% endif %}{% endif %}
-        {% if site.github_link %}"{{ site.github_link }}"{% if site.linkedin or site.twitter %},{% endif %}{% endif %}
-        {% if site.linkedin %}"{{ site.linkedin }}"{% if site.twitter %},{% endif %}{% endif %}
-        {% if site.twitter %}"{{ site.twitter }}"{% endif %}
+        {% if site.google_scholar %}"{{ site.google_scholar }}"{% if site.github_link %},{% endif %}{% endif %}
+        {% if site.github_link %}"{{ site.github_link }}"{% endif %}
       ],
       "description": "{{ site.description }}",
       "keywords": "{{ site.keywords }}"
