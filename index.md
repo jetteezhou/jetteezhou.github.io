@@ -67,6 +67,20 @@ layout: homepage
 </div>
 </section>
 
+<section class="sec" id="writing" tabindex="-1" aria-labelledby="writing-heading">
+<h2 id="writing-heading">Writing</h2>
+<p>Long-form technical essays on my own work and on embodied AI more broadly. <a href="/blog/">Browse all writing</a></p>
+<div class="entry-list">
+  <div class="entry-row">
+  <span class="entry-date">2026.12</span>
+  <div class="entry-body">
+  <div class="entry-title"><a href="/blog/apexio-1-0/">从动作生成到持续自主：具身智能需要怎样的系统架构？</a></div>
+  <div class="entry-sub">The problem, design and evidence behind Hy-Embodied-Apexio-1.0: why perception and action stay always on while cognition runs on demand. In Chinese, about 60 minutes.</div>
+  </div>
+  </div>
+</div>
+</section>
+
 <section class="sec" id="experience" tabindex="-1" aria-labelledby="exp-heading">
 <h2 id="exp-heading">Experience</h2>
 <div class="exp-list">

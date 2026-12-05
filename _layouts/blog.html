@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Writing · {{ site.title }}</title>
+    <meta name="description" content="{{ page.description | default: 'Technical essays on embodied AI, robot learning systems, and the experiments behind them.' }}">
+    <link rel="canonical" href="{{ site.canonical }}blog/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ site.canonical }}blog/">
+    <meta property="og:title" content="Writing · {{ site.title }}">
+    <meta property="og:description" content="{{ page.description | default: 'Technical essays on embodied AI, robot learning systems, and the experiments behind them.' }}">
+
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark | remove_first: '.' }}" type="image/png">
+    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon | remove_first: '.' }}" type="image/png">
+    <script defer src="/assets/js/favicon-switcher.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+  </head>
+  <body class="blog-index">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="masthead">
+      <a class="masthead-name" href="/">{{ site.title }}</a>
+      <nav class="masthead-nav" aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/blog/" aria-current="page">Writing</a>
+        {% if site.google_scholar %}<a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Scholar</a>{% endif %}
+        {% if site.github_link %}<a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      </nav>
+    </header>
+
+    <main id="content" class="index-shell" tabindex="-1">
+      <header class="index-head">
+        <h1>Writing</h1>
+        <p class="index-statement">{{ page.statement | default: 'Long-form notes on embodied AI: how a system is put together, what an experiment actually shows, and which assumptions survive contact with a real robot.' }}</p>
+      </header>
+
+      <ol class="post-list">
+        {% assign posts = site.posts | sort: 'date' | reverse %}
+        {% for post in posts %}
+        <li class="post-item">
+          <a class="post-item-link" href="{{ post.url }}">
+            <div class="post-item-main">
+              <p class="post-item-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+                {% if post.kind %}<span class="dot" aria-hidden="true">·</span><span>{{ post.kind }}</span>{% endif %}
+                {% if post.reading %}<span class="dot" aria-hidden="true">·</span><span>{{ post.reading }}</span>{% endif %}
+              </p>
+              <h2 class="post-item-title">{% assign parts = post.title | split: '：' %}{% for part in parts %}<span class="t-part">{{ part }}{% unless forloop.last %}：{% endunless %}</span>{% endfor %}</h2>
+              {% if post.subtitle %}<p class="post-item-dek">{{ post.subtitle }}</p>{% endif %}
+              {% if post.summary %}<p class="post-item-summary">{{ post.summary }}</p>{% endif %}
+              {% if post.tags %}
+              <p class="post-item-tags">{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</p>
+              {% endif %}
+            </div>
+            {% if post.cover %}
+            <span class="post-item-thumb">
+              <img src="{{ post.cover }}" alt="" width="{{ post.cover_w | default: 1600 }}" height="{{ post.cover_h | default: 900 }}" decoding="async">
+            </span>
+            {% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+
+    </main>
+
+    <footer class="masthead-foot">
+      <span>{{ site.title }} · {{ site.affiliation }}</span>
+      <span><a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+    </footer>
+  </body>
+</html>
