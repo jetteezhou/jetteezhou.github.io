@@ -5,12 +5,12 @@ layout: homepage
 <section class="sec" id="about" tabindex="-1" aria-labelledby="about-heading">
   <h2 id="about-heading">About</h2>
   <p>I am a fourth-year Ph.D. student in a joint program between Beijing Jiaotong University (BJTU) and the Institute of Automation, Chinese Academy of Sciences (CASIA), advised by Prof. <a href="https://nlpr.ia.ac.cn/iva/homepage/jqwang/index.htm" target="_blank" rel="noopener">Jinqiao Wang</a>, Prof. <a href="https://faculty.bjtu.edu.cn/8022/" target="_blank" rel="noopener">Honghui Dong</a>, and Dr. <a href="https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129867.html" target="_blank" rel="noopener">Chaoyang Zhao</a>. At <strong>Tencent Robotics X Lab</strong> (Project UP <span class="nowrap">/ 青云计划</span>, supervised by Dr. <a href="https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%AD%A3%E5%8F%8B" target="_blank" rel="noopener">Zhengyou Zhang</a>), I serve as <strong>Project Leader and First Contributor of Hy-Embodied-Apexio-1.0</strong> and previously led the training of the open-source <strong>HY-Embodied-0.5-X</strong>.</p>
-  <p>Having worked across embodied cognition (planning, physical reachability, active visual reasoning, and multimodal pre-training) alongside real-robot deployment and UMI data pipelines, my work—starting with <strong>Hy-Embodied-Apexio-1.0</strong>—now focuses on <strong>hierarchical, multi-timescale embodied models</strong>: co-training on-demand multimodal cognition with an always-on flow-matching world–action core for continuous physical autonomy.</p>
+  <p>My research aims to take embodied agents from executing isolated commands to <strong>continuous, goal-directed autonomy in open environments</strong>—building <strong>stratified embodied architectures</strong> (<a href="#pub-hy-embodied-apexio-1-0">Hy-Embodied-Apexio-1.0</a>) where an <strong>always-on perception–action–prediction core (PerAction)</strong> runs continuously while <strong>fast and slow cognition (Sys1 / Sys2)</strong> intervenes on demand.</p>
 </section>
 
 <section class="sec" id="research-line" tabindex="-1" aria-labelledby="arc-heading">
   <h2 id="arc-heading">Research Line</h2>
-  <p class="arc-intro">Two parallel threads—embodied cognition and robot policy systems—converging into hierarchical, multi-timescale autonomy in <strong>Hy-Embodied-Apexio-1.0</strong>.</p>
+  <p class="arc-intro">Two parallel tracks—embodied cognition and real-world robot systems—converging into a stratified embodied architecture in <strong>Hy-Embodied-Apexio-1.0</strong>: always-on perception–action–prediction paired with on-demand fast and slow cognition.</p>
 
   {% assign rl = site.data.publications.research_line %}
   <div class="arc-map">
@@ -83,7 +83,7 @@ layout: homepage
         </div>
       </div>
       <ul class="exp-bullets">
-        <li><strong>Hy-Embodied-Apexio-1.0 (Project Leader &amp; First Contributor):</strong> Led a cross-functional team from pre-training a 0.47B–3.26B flow-matching world–action family (30.6k h) to 30-minute reset-free continuous operation on AgiBot G2.</li>
+        <li><strong>Hy-Embodied-Apexio-1.0 (Project Leader &amp; First Contributor):</strong> Proposed the Stratified Embodied Architecture (On-Demand Fast/Slow Cognition + Always-On PerAction + Reflexive Execution) and led pre-training of the 0.47B–3.26B native MoT family on 30.6k hours of cross-embodiment data through 30-minute reset-free real-robot deployment.</li>
         <li><strong>HY-Embodied-0.5-X (Training Lead):</strong> Designed the standardized heterogeneous data pipeline and progressive scaling recipe through public open-source release.</li>
       </ul>
     </article>

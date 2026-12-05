@@ -19,6 +19,20 @@
     <p class="pub-authors">{{ apex.authors }}</p>
     <p class="pub-insight"><em>Insight:</em> {{ apex.insight }}</p>
 
+    {% if apex.pillars %}
+    <div class="apex-pillars">
+      {% for p in apex.pillars %}
+      <div class="apex-pillar">
+        <div class="apex-pillar-head">
+          <span class="apex-pillar-title">{{ p.title }}</span>
+          <span class="apex-pillar-mode">{{ p.mode }}</span>
+        </div>
+        <p class="apex-pillar-desc">{{ p.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     <div class="apex-visual" data-fig-tabs>
       <div class="fig-panels">
         {% for fig in apex.figures %}
@@ -43,7 +57,20 @@
     </div>
 
     <p class="pub-summary">{{ apex.result }}</p>
+
+    {% if apex.kpis %}
+    <div class="apex-kpis">
+      {% for k in apex.kpis %}
+      <div class="apex-kpi">
+        <span class="apex-kpi-val">{{ k.value }}</span>
+        <span class="apex-kpi-label">{{ k.label }}</span>
+        <span class="apex-kpi-sub">{{ k.sub }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% elsif apex.metrics_line %}
     <p class="apex-metrics">{{ apex.metrics_line }}</p>
+    {% endif %}
 
     <div class="pub-links">
       {% if apex.pdf != "" %}<a href="{{ apex.pdf }}" class="pub-btn" target="_blank" rel="noopener">Paper</a>{% endif %}
