@@ -40,7 +40,7 @@ apexio:
   venue_short: "Technical Report · 2026.12"
   highlight: "Project Leader & First Contributor"
   image: "./assets/img/apexio-fig1.png"
-  insight: "An always-on PerAction MoT core (≥15 Hz, co-trained on 30.6k h with cached 4B HY-Embodied-0.5 Sys1) continuously perceives, acts, and predicts consequences—waking fast/slow Cognition on demand via prediction errors and task progress."
+  insight: "Continuous physical autonomy poses a fundamental tension between timely responsiveness and cognitive cost: in-loop VLMs tie control latency to model scale, whereas sparse or clock-driven polling misses events or wastes compute, and goal-conditioned world models suffer from success bias. Grounded in timescale separation and predictive processing, Hy-Embodied-Apexio-1.0 decouples on-demand fast/slow cognition (Sys1/Sys2) from an always-on PerAction core—linking them via top-down scene-grounded goal caching outside the control loop and bottom-up event-driven escalation from goal-isolated consequence prediction."
   result: "<strong>95%</strong> long-horizon success with <strong>−74%</strong> Sys2 tokens/min (<strong>100%</strong> 3/3 on 30-min reset-free runs; <strong>95%</strong> wake-up precision, <strong>100%</strong> event recall) · <strong>79.4%</strong> avg. on RoboTwin 2.0 at <strong>28.1 ms</strong> · <strong>83.3%</strong> real-robot bimanual manipulation (<strong>+16.6 pp</strong> vs. π0.5)."
   pdf: "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0/blob/main/docs/Hy-Embodied-Apexio-1.0.pdf"
   code: "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0"
