@@ -4,13 +4,12 @@ layout: homepage
 
 <section class="sec" id="about" tabindex="-1" aria-labelledby="about-heading">
   <h2 id="about-heading">About</h2>
-  <p>I am a fourth-year Ph.D. student in a joint program between Beijing Jiaotong University (BJTU) and the Institute of Automation, Chinese Academy of Sciences (CASIA), advised by Prof. <a href="https://nlpr.ia.ac.cn/iva/homepage/jqwang/index.htm" target="_blank" rel="noopener">Jinqiao Wang</a>, Prof. <a href="https://faculty.bjtu.edu.cn/8022/" target="_blank" rel="noopener">Honghui Dong</a>, and Dr. <a href="https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129867.html" target="_blank" rel="noopener">Chaoyang Zhao</a>. At <strong>Tencent Robotics X Lab</strong> (Project UP <span class="nowrap">/ 青云计划</span>, supervised by Dr. <a href="https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%AD%A3%E5%8F%8B" target="_blank" rel="noopener">Zhengyou Zhang</a>), I serve as <strong>Project Leader and First Contributor of Hy-Embodied-Apexio-1.0</strong> and previously led the training of the open-source <strong>HY-Embodied-0.5-X</strong>.</p>
-  <p>My research aims to take embodied agents from executing isolated commands to <strong>continuous, goal-directed autonomy in open environments</strong>—building <strong>stratified embodied architectures</strong> (<a href="#pub-hy-embodied-apexio-1-0">Hy-Embodied-Apexio-1.0</a>) where an <strong>always-on perception–action–prediction core (PerAction)</strong> runs continuously while <strong>fast and slow cognition (Sys1 / Sys2)</strong> intervenes on demand.</p>
+  <p>I am a Ph.D. student at <strong>BJTU &amp; CASIA</strong> (advised by Prof. <a href="https://nlpr.ia.ac.cn/iva/homepage/jqwang/index.htm" target="_blank" rel="noopener">Jinqiao Wang</a>, Prof. <a href="https://faculty.bjtu.edu.cn/8022/" target="_blank" rel="noopener">Honghui Dong</a>, and Dr. <a href="https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129867.html" target="_blank" rel="noopener">Chaoyang Zhao</a>) and a Research Intern at <strong>Tencent Robotics X Lab</strong> (Project UP <span class="nowrap">/ 青云计划</span>, supervised by Dr. <a href="https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%AD%A3%E5%8F%8B" target="_blank" rel="noopener">Zhengyou Zhang</a>). I focus on <strong>embodied foundation models, world–action models, and stratified embodied architectures</strong>—serving as Project Leader &amp; First Contributor of <a href="#pub-hy-embodied-apexio-1-0">Hy-Embodied-Apexio-1.0</a> and Training Lead of <a href="#pub-hy-embodied">HY-Embodied-0.5-X</a>.</p>
 </section>
 
 <section class="sec" id="research-line" tabindex="-1" aria-labelledby="arc-heading">
   <h2 id="arc-heading">Research Line</h2>
-  <p class="arc-intro">Two parallel tracks—embodied cognition and real-world robot systems—converging into a stratified embodied architecture in <strong>Hy-Embodied-Apexio-1.0</strong>: always-on perception–action–prediction paired with on-demand fast and slow cognition.</p>
+  <p class="arc-intro">Embodied cognition and real-robot systems converging into <strong>Hy-Embodied-Apexio-1.0</strong>.</p>
 
   {% assign rl = site.data.publications.research_line %}
   <div class="arc-map">
@@ -83,8 +82,8 @@ layout: homepage
         </div>
       </div>
       <ul class="exp-bullets">
-        <li><strong>Hy-Embodied-Apexio-1.0 (Project Leader &amp; First Contributor):</strong> Proposed the Stratified Embodied Architecture (On-Demand Fast/Slow Cognition + Always-On PerAction + Reflexive Execution) and led pre-training of the 0.47B–3.26B native MoT family on 30.6k hours of cross-embodiment data through 30-minute reset-free real-robot deployment.</li>
-        <li><strong>HY-Embodied-0.5-X (Training Lead):</strong> Designed the standardized heterogeneous data pipeline and progressive scaling recipe through public open-source release.</li>
+        <li><strong>Hy-Embodied-Apexio-1.0 (Project Leader &amp; First Contributor):</strong> Led the stratified embodied architecture and 30.6k-hour cross-embodiment MoT pre-training through real-robot continuous operation.</li>
+        <li><strong>HY-Embodied-0.5-X (Training Lead):</strong> Led data standardization and progressive scaling for the open-source embodied VLM.</li>
       </ul>
     </article>
 
