@@ -14,7 +14,13 @@
     {% if apex.affiliation %}<p class="pub-venue">{{ apex.affiliation }}</p>{% endif %}
     <p class="pub-authors">{{ apex.authors }}</p>
 
-    {% if apex.image %}
+    {% if apex.video %}
+    <div class="apex-video-wrap">
+      <video class="apex-video" controls preload="metadata" playsinline{% if apex.poster %} poster="{{ apex.poster }}"{% endif %}>
+        <source src="{{ apex.video }}" type="video/mp4" />
+      </video>
+    </div>
+    {% elsif apex.image %}
     <button type="button" class="apex-figure-btn apex-figure-single" data-lightbox-src="{{ apex.image }}" data-lightbox-title="{{ apex.title }}" data-lightbox-caption="{{ apex.insight }}" aria-label="Enlarge architecture figure for {{ apex.title }}">
       <picture>
         <source srcset="{{ apex.image | replace: '.png', '.webp' }}" type="image/webp" />
