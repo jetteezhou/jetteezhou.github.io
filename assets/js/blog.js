@@ -14,6 +14,14 @@ if (window.renderMathInElement) {
   });
 }
 
+// 1b. Style figure caption prefixes ("图 N｜") as crisp pill badges.
+document.querySelectorAll('.post-body figure figcaption').forEach((cap) => {
+  cap.innerHTML = cap.innerHTML.replace(
+    /^(\s*图\s*\d+)\s*[｜|]\s*/,
+    '<span class="fig-badge">$1</span>'
+  );
+});
+
 // 2. Chapter rail: mark the chapter whose heading is currently near the top.
 const tocLinks = [...document.querySelectorAll('.post-toc a')];
 if (tocLinks.length) {
