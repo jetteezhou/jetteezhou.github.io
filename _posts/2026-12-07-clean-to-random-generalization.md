@@ -7,9 +7,9 @@ date: 2026-12-07
 kind: Technical essay
 author: Weijie Zhou
 reading: "约 8 千字 · 20 分钟"
-cover: /assets/blog/clean-to-random-generalization/fig9_causal_attribution.webp
+cover: /assets/blog/clean-to-random-generalization/fig10_anchor_redesign.webp
 cover_w: 1800
-cover_h: 610
+cover_h: 815
 lang: zh-CN
 tags:
   - Clean-to-Random

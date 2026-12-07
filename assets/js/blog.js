@@ -22,6 +22,14 @@ document.querySelectorAll('.post-body figure figcaption').forEach((cap) => {
   );
 });
 
+// 1c. Wrap article tables in a horizontally scrollable container so narrow viewports never overflow.
+document.querySelectorAll('.post-body > table').forEach((table) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'table-wrap';
+  table.parentNode.insertBefore(wrap, table);
+  wrap.appendChild(table);
+});
+
 // 2. Chapter rail: mark the chapter whose heading is currently near the top.
 const tocLinks = [...document.querySelectorAll('.post-toc a')];
 if (tocLinks.length) {
