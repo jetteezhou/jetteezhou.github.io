@@ -4,12 +4,12 @@ layout: homepage
 
 <section class="sec" id="about" tabindex="-1" aria-labelledby="about-heading">
   <h2 id="about-heading">About</h2>
-  <p>I am a Ph.D. student at <strong>BJTU &amp; CASIA</strong> (advised by Prof. <a href="https://nlpr.ia.ac.cn/iva/homepage/jqwang/index.htm" target="_blank" rel="noopener">Jinqiao Wang</a>, Prof. <a href="https://faculty.bjtu.edu.cn/8022/" target="_blank" rel="noopener">Honghui Dong</a>, and Dr. <a href="https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129867.html" target="_blank" rel="noopener">Chaoyang Zhao</a>) and a Research Intern at <strong>Tencent Robotics X Lab</strong> (supervised by Dr. <a href="https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%AD%A3%E5%8F%8B" target="_blank" rel="noopener">Zhengyou Zhang</a>). I focus on <strong>embodied foundation models, world–action models, and stratified embodied architectures</strong>—serving as Project Leader &amp; First Contributor of <a href="#pub-hy-embodied-apexio-1-0">Hy-Embodied-Apexio-1.0</a> and Training Lead of <a href="#pub-hy-embodied">HY-Embodied-0.5-X</a>.</p>
+  <p>I am a Ph.D. student at <strong>Beijing Jiaotong University (BJTU)</strong> and the <strong>Institute of Automation, Chinese Academy of Sciences (CASIA)</strong> (advised by Prof. <a href="https://nlpr.ia.ac.cn/iva/homepage/jqwang/index.htm" target="_blank" rel="noopener">Jinqiao Wang</a>, Prof. <a href="https://faculty.bjtu.edu.cn/8022/" target="_blank" rel="noopener">Honghui Dong</a>, and Dr. <a href="https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129867.html" target="_blank" rel="noopener">Chaoyang Zhao</a>) and a Research Intern at <strong>Tencent Robotics X Lab</strong> (supervised by Dr. <a href="https://scholar.google.com/citations?user=1I-DKy8AAAAJ" target="_blank" rel="noopener">Zhengyou Zhang</a>). My research focuses on building <strong>continuously autonomous intelligent robots</strong>—spanning embodied foundation models, world–action models, and stratified embodied architectures—where I serve as Project Leader &amp; First Contributor of <a href="#pub-hy-embodied-apexio-1-0">Hy-Embodied-Apexio-1.0</a> and Training Lead of <a href="#pub-hy-embodied">HY-Embodied-0.5-X</a>.</p>
 </section>
 
 <section class="sec" id="research-line" tabindex="-1" aria-labelledby="arc-heading">
   <h2 id="arc-heading">Research Line</h2>
-  <p class="arc-intro">Embodied cognition and real-robot systems converging into <strong>Hy-Embodied-Apexio-1.0</strong>.</p>
+  <p class="arc-intro">Embodied cognition and policy systems converging toward continuously autonomous intelligent robots in <strong>Hy-Embodied-Apexio-1.0</strong>.</p>
 
   {% assign rl = site.data.publications.research_line %}
   <div class="arc-map">
@@ -64,7 +64,7 @@ layout: homepage
   <span class="entry-date">2026.12</span>
   <div class="entry-body">
   <div class="entry-title"><a href="/blog/apexio-1-0/">从动作生成到持续自主：具身智能需要怎样的系统架构？</a></div>
-  <div class="entry-sub">The problem, design and evidence behind Hy-Embodied-Apexio-1.0: why perception and action stay always on while cognition runs on demand. In Chinese, about 60 minutes.</div>
+  <div class="entry-sub">The problem, design, and evidence behind Hy-Embodied-Apexio-1.0: why perception and action stay always on while cognition runs on demand. In Chinese, about 60 minutes.</div>
   </div>
   </div>
 </div>
@@ -89,7 +89,7 @@ layout: homepage
 
     <article class="exp-item">
       <div class="exp-head">
-        <span class="entry-date">2025.03 – 2025.10</span>
+        <span class="entry-date">2025.03 – 2026.03</span>
         <div>
           <h3 class="exp-org">Tencent Robotics X Lab <span class="exp-role">Research Intern</span></h3>
           <div class="exp-loc">Shenzhen</div>
@@ -129,7 +129,7 @@ layout: homepage
     <div class="entry-row">
       <span class="entry-date">2025–2026</span>
       <div class="entry-body">
-        <div class="entry-title">Outstanding Intern (2026 H1, 2025 H2 &amp; H1)</div>
+        <div class="entry-title">3× Outstanding Intern (2025 H1, 2025 H2, 2026 H1)</div>
         <div class="entry-sub">Tencent Robotics X Lab</div>
       </div>
     </div>

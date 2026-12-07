@@ -1,6 +1,6 @@
 /* Warm editorial paper & ink design system for Weijie Zhou's academic homepage.
- * Restored from 40eaf00 with a quiet research-line map, one-sentence Insights,
- * and interactive Apexio figure switcher + native lightbox.
+ * Restored from 40eaf00 with a quiet research-line map, concise Insights,
+ * and native figure lightbox.
  */
 
 :root {
@@ -163,7 +163,7 @@ img, video {
   height: 104px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: center;
   border: 1px solid var(--line-strong);
   background: var(--surface-raised);
 }
@@ -280,15 +280,16 @@ img, video {
 }
 
 .profile-links {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 
 .icon-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
   height: 32px;
   padding: 0 9px;
   border-radius: 8px;
@@ -457,8 +458,8 @@ h1, h2, h3, .pub-title {
 
 .arc-row {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 8px;
   align-items: center;
 }
 
@@ -473,7 +474,7 @@ h1, h2, h3, .pub-title {
   display: flex;
   flex-wrap: nowrap;
   align-items: stretch;
-  gap: 5px;
+  gap: 3px;
 }
 
 .arc-node {
@@ -482,7 +483,7 @@ h1, h2, h3, .pub-title {
   justify-content: center;
   flex: 1 1 auto;
   min-width: 0;
-  padding: 6px 8px;
+  padding: 6px 6px;
   border-radius: 7px;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -497,7 +498,7 @@ h1, h2, h3, .pub-title {
 }
 
 .arc-node-title {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1.25;
   color: var(--text);
@@ -505,7 +506,7 @@ h1, h2, h3, .pub-title {
 }
 
 .arc-node-sub {
-  font-size: 11px;
+  font-size: 10.5px;
   line-height: 1.3;
   color: var(--muted);
   margin-top: 2px;
@@ -517,15 +518,15 @@ h1, h2, h3, .pub-title {
   align-items: center;
   flex: none;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--muted);
   opacity: 0.65;
 }
 
 .arc-merge {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 8px;
   align-items: center;
   padding-top: 8px;
   border-top: 1px dashed var(--line-strong);
@@ -600,35 +601,6 @@ h1, h2, h3, .pub-title {
   margin-right: 2px;
 }
 
-/* Apexio interactive figure switcher inside flagship card */
-.apex-visual {
-  margin: 14px 0 12px;
-}
-
-.fig-panels {
-  display: grid;
-}
-
-.fig-panel {
-  grid-area: 1 / 1;
-}
-
-.fig-panel[hidden] {
-  pointer-events: none;
-  z-index: 0;
-}
-
-.fig-panel:not([hidden]) {
-  position: relative;
-  z-index: 1;
-}
-
-.fig-panel-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
 .apex-figure-btn {
   display: block;
   width: 100%;
@@ -651,68 +623,6 @@ h1, h2, h3, .pub-title {
   max-height: 310px;
   object-fit: contain;
   margin: 0 auto;
-}
-
-.fig-caption {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.48;
-  color: var(--muted);
-}
-
-.fig-tablist {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 4px;
-  margin-top: 8px;
-  border-bottom: 1px solid var(--line);
-  scrollbar-width: none;
-}
-
-.fig-tablist::-webkit-scrollbar {
-  display: none;
-}
-
-.fig-tab {
-  position: relative;
-  flex: none;
-  appearance: none;
-  padding: 6px 10px 8px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.fig-tab:hover {
-  color: var(--text);
-}
-
-.fig-tab[aria-selected="true"] {
-  color: var(--accent);
-}
-
-.fig-tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-bottom: 2px solid var(--accent);
-}
-
-.apex-metrics {
-  margin: 10px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .apex-figure-single {
@@ -743,17 +653,35 @@ h1, h2, h3, .pub-title {
   background: #0a0c10;
 }
 
-.pub-pending {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px dashed var(--seal);
-  background: var(--seal-soft);
-  color: var(--seal);
-  font-size: 12px;
-  font-weight: 500;
+.apex-results {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.apex-results li {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.apex-result-key {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.apex-result-val {
+  text-wrap: pretty;
 }
 
 /* Classic borderless hairline publication list */
@@ -780,13 +708,6 @@ h1, h2, h3, .pub-title {
 
 .is-flash {
   background: var(--accent-soft);
-}
-
-.pub-bridge {
-  margin: 0 0 12px;
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--muted);
 }
 
 .pub-row {
@@ -1166,6 +1087,16 @@ h1, h2, h3, .pub-title {
 
 /* ---------- responsive ---------- */
 
+@media (max-width: 1020px) {
+  .arc-chain {
+    flex-wrap: wrap;
+  }
+
+  .arc-node {
+    flex: 1 1 116px;
+  }
+}
+
 @media (max-width: 860px) {
   .page-shell {
     grid-template-columns: minmax(0, 1fr);
@@ -1199,6 +1130,11 @@ h1, h2, h3, .pub-title {
   .profile-email {
     padding-top: 0;
     border-top: 0;
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
   }
 
   .toc {
@@ -1257,6 +1193,11 @@ h1, h2, h3, .pub-title {
     max-width: 320px;
   }
 
+  .apex-results li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+  }
+
   .news-list li,
   .entry-row {
     grid-template-columns: minmax(0, 1fr);
@@ -1282,7 +1223,7 @@ h1, h2, h3, .pub-title {
 }
 
 @media print {
-  .toc, .skip-link, .fig-tablist {
+  .toc, .skip-link {
     display: none;
   }
   .page-shell {

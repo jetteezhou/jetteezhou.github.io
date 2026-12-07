@@ -30,13 +30,21 @@
     {% endif %}
 
     <p class="pub-insight"><em>Insight:</em> {{ apex.insight }}</p>
+    {% if apex.results %}
+    <ul class="apex-results" aria-label="Key results">
+      {% for r in apex.results %}
+      <li><span class="apex-result-key">{{ r.label }}</span><span class="apex-result-val">{{ r.detail }}</span></li>
+      {% endfor %}
+    </ul>
+    {% elsif apex.result %}
     <p class="pub-summary"><strong>Result:</strong> {{ apex.result }}</p>
+    {% endif %}
 
     <div class="pub-links">
       {% if apex.pdf != "" %}<a href="{{ apex.pdf }}" class="pub-btn" target="_blank" rel="noopener">Paper</a>{% endif %}
-      {% if apex.code != "" %}<a href="{{ apex.code }}" class="pub-btn" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if apex.code != "" %}<a href="{{ apex.code }}" class="pub-btn" target="_blank" rel="noopener">Code</a>{% endif %}
       {% if apex.hf != "" %}<a href="{{ apex.hf }}" class="pub-btn" target="_blank" rel="noopener">Hugging Face</a>{% endif %}
-      {% if apex.blog and apex.blog != "" %}<a href="{{ apex.blog }}" class="pub-btn">Blog</a>{% endif %}
+      {% if apex.blog and apex.blog != "" %}<a href="{{ apex.blog }}" class="pub-btn">Blog (ZH)</a>{% endif %}
     </div>
   </article>
   {% endif %}
