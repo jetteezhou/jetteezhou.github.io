@@ -63,6 +63,20 @@ layout: homepage
   <div class="entry-row">
   <span class="entry-date">2026.12</span>
   <div class="entry-body">
+  <div class="entry-title"><a href="/blog/clean-to-random-generalization/">从干净桌面到杂乱场景：具身策略泛化掉点的本质与破局</a></div>
+  <div class="entry-sub">Why Clean-to-Random drops 30 points: twin-rendering causal attribution, shortcut collapse on unambiguous demos, and making verifiable target anchors a first-class cross-layer interface. In Chinese, about 20 minutes.</div>
+  </div>
+  </div>
+  <div class="entry-row">
+  <span class="entry-date">2026.12</span>
+  <div class="entry-body">
+  <div class="entry-title"><a href="/blog/what-does-sla-actually-solve/">隐式 3D 监督的边界：SLA 本质上在解决什么问题？</a></div>
+  <div class="entry-sub">What Spatial Forcing / SLA actually solves in 2D VLAs, why seven post-training ablations yielded ~0 net effect on a mature multi-view WAM, and five empirical pitfalls in 3D distillation. In Chinese, about 15 minutes.</div>
+  </div>
+  </div>
+  <div class="entry-row">
+  <span class="entry-date">2026.12</span>
+  <div class="entry-body">
   <div class="entry-title"><a href="/blog/apexio-1-0/">从动作生成到持续自主：具身智能需要怎样的系统架构？</a></div>
   <div class="entry-sub">The problem, design, and evidence behind Hy-Embodied-Apexio-1.0: why perception and action stay always on while cognition runs on demand. In Chinese, about 60 minutes.</div>
   </div>
