@@ -64,7 +64,7 @@ layout: homepage
   <span class="entry-date">2026.12</span>
   <div class="entry-body">
   <div class="entry-title"><a href="/blog/beyond-the-humanoid-island/">从一枚 15 元的门磁出发：当互联网、联网终端与具身智能走向大一统</a></div>
-  <div class="entry-sub">Breaking the Humanoid Island Fallacy: why a 15-RMB door sensor points to the convergence of Internet agents, IoT terminals, and embodied robots as general physical glue—toward Living Ambient Intelligence. In Chinese, about 20 minutes.</div>
+  <div class="entry-sub">Starting from a 15-RMB door sensor: why robots need not keep all sensors inside a humanoid shell, how Internet agents, IoT devices, and embodied manipulators converge on one event stream, and what ambient intelligence looks like in daily life. In Chinese, about 20 minutes.</div>
   </div>
   </div>
   <div class="entry-row">
