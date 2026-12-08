@@ -63,6 +63,13 @@ layout: homepage
   <div class="entry-row">
   <span class="entry-date">2026.12</span>
   <div class="entry-body">
+  <div class="entry-title"><a href="/blog/apexio-stream-os/">从 Apexio 的 Stream 设计出发：VLA / WAM 时代的具身智能，究竟需要一套什么样的“操作系统”？</a></div>
+  <div class="entry-sub">Starting from Apexio's out-of-band, step-indexed time-series bus: five first-principle systems laws for real-robot continuous autonomy, why classic robotics middleware breaks under probabilistic foundation models, and six kernel primitives for a next-generation Embodied OS. In Chinese, about 25 minutes.</div>
+  </div>
+  </div>
+  <div class="entry-row">
+  <span class="entry-date">2026.12</span>
+  <div class="entry-body">
   <div class="entry-title"><a href="/blog/apexio-dsh/">当 Agent 长出身体：从 Apexio × DeepSeek Harness 看通用 Agent 与具身智能的汇流</a></div>
   <div class="entry-sub">Connecting Hy-Embodied-Apexio-1.0 to DeepSeek Harness via Mind Gateway: what changes when general agent harnesses like CodeBuddy and dsh grow real bodies, and where embodied systems go next. In Chinese, about 25 minutes.</div>
   </div>
