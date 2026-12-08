@@ -63,6 +63,13 @@ layout: homepage
   <div class="entry-row">
   <span class="entry-date">2026.12</span>
   <div class="entry-body">
+  <div class="entry-title"><a href="/blog/apexio-dsh/">当 Agent 长出身体：从 Apexio × DeepSeek Harness 看通用 Agent 与具身智能的汇流</a></div>
+  <div class="entry-sub">Connecting Hy-Embodied-Apexio-1.0 to DeepSeek Harness via Mind Gateway: what changes when general agent harnesses like CodeBuddy and dsh grow real bodies, and where embodied systems go next. In Chinese, about 25 minutes.</div>
+  </div>
+  </div>
+  <div class="entry-row">
+  <span class="entry-date">2026.12</span>
+  <div class="entry-body">
   <div class="entry-title"><a href="/blog/clean-to-random-generalization/">从干净桌面到杂乱场景：具身策略泛化掉点的本质与破局</a></div>
   <div class="entry-sub">Why Clean-to-Random drops 30 points: twin-rendering causal attribution, shortcut collapse on unambiguous demos, and making verifiable target anchors a first-class cross-layer interface. In Chinese, about 20 minutes.</div>
   </div>

@@ -78,7 +78,7 @@ a:hover { text-decoration: underline; }
   border-radius: 4px;
 }
 
-img { display: block; max-width: 100%; }
+img, video { display: block; max-width: 100%; }
 
 .skip-link {
   position: fixed;
@@ -603,6 +603,9 @@ img { display: block; max-width: 100%; }
 .post-body figure {
   margin: 36px 0 42px;
   padding: 16px 18px 14px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: var(--surface);
@@ -615,6 +618,17 @@ img { display: block; max-width: 100%; }
   border-radius: 6px;
   background: #ffffff;
   cursor: zoom-in;
+}
+
+.post-body figure video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #0b0e14;
 }
 
 .post-body figure figcaption {

@@ -14,10 +14,10 @@ if (window.renderMathInElement) {
   });
 }
 
-// 1b. Style figure caption prefixes ("图 N｜") as crisp pill badges.
+// 1b. Style figure/video caption prefixes ("图 N｜", "视频 N｜") as crisp pill badges.
 document.querySelectorAll('.post-body figure figcaption').forEach((cap) => {
   cap.innerHTML = cap.innerHTML.replace(
-    /^(\s*图\s*\d+)\s*[｜|]\s*/,
+    /^(\s*(?:图|视频)\s*\d+)\s*[｜|]\s*/,
     '<span class="fig-badge">$1</span>'
   );
 });
