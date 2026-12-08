@@ -69,6 +69,40 @@
           <div class="post-body" id="post-body">
             {{ content }}
 
+            {% assign like_slug = page.url | remove: '/blog/' | remove: '/' %}
+            <section class="post-like-bar" aria-label="Article appreciation">
+              <div class="post-like-copy">
+                <p class="post-like-title" id="like-prompt">觉得这篇技术笔记有启发？</p>
+                <p class="post-like-sub" id="like-sub">无需登录，点个赞让我知道哪类深度分析值得继续写。</p>
+              </div>
+              <button type="button" class="like-button" id="like-button" data-like-key="like-{{ like_slug }}" aria-pressed="false">
+                <svg class="like-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="like-label">点赞</span>
+                <span class="like-count" id="like-count" aria-live="polite">—</span>
+              </button>
+            </section>
+
+            {% assign apex = site.data.publications.apexio %}
+            {% if apex %}
+            <aside class="post-paper-rec" aria-labelledby="paper-rec-heading">
+              <div class="paper-rec-head">
+                <span class="paper-rec-eyebrow">Recommended Paper · 推荐论文</span>
+                <span class="paper-rec-venue">{{ apex.venue_short }}</span>
+              </div>
+              <h3 class="paper-rec-title" id="paper-rec-heading">
+                <a href="{{ apex.pdf }}" target="_blank" rel="noopener">{{ apex.title }}</a>
+              </h3>
+              <p class="paper-rec-affil">{{ apex.affiliation }}</p>
+              <p class="paper-rec-desc">本系列博客的架构推导与实证分析均围绕分层具身基础模型 <strong>Hy-Embodied-Apexio-1.0</strong> 展开：常驻 ≥15 Hz 的多视角感知行动核心（PerAction）与按需唤醒的快慢认知（Sys1/Sys2）协同，在真机 30 分钟无重置连续运行与 RoboTwin 2.0 基准上完成了系统验证。</p>
+              <div class="paper-rec-links">
+                <a href="{{ apex.pdf }}" class="paper-btn paper-btn-primary" target="_blank" rel="noopener">阅读论文 PDF</a>
+                {% if apex.code %}<a href="{{ apex.code }}" class="paper-btn" target="_blank" rel="noopener">GitHub 代码</a>{% endif %}
+                {% if apex.hf %}<a href="{{ apex.hf }}" class="paper-btn" target="_blank" rel="noopener">Hugging Face 权重</a>{% endif %}
+                {% if apex.blog and page.url != apex.blog %}<a href="{{ apex.blog }}" class="paper-btn">系统架构长文</a>{% endif %}
+              </div>
+            </aside>
+            {% endif %}
+
             <footer class="post-foot">
               {% if page.cite %}
               <div class="post-cite">
@@ -83,6 +117,31 @@
                 </span>
               </div>
               {% endif %}
+
+              <section class="post-comments" id="comments" aria-labelledby="comments-heading">
+                <div class="comments-head">
+                  <h2 class="comments-title" id="comments-heading">Comments · 评论与讨论</h2>
+                  <a class="comments-ext" href="https://github.com/jetteezhou/jetteezhou.github.io/discussions" target="_blank" rel="noopener">GitHub Discussions ↗</a>
+                </div>
+                <div class="giscus-wrap">
+                  <script src="https://giscus.app/client.js"
+                    data-repo="jetteezhou/jetteezhou.github.io"
+                    data-repo-id="R_kgDOOJXbKA"
+                    data-category="Announcements"
+                    data-category-id="DIC_kwDOOJXbKM4DM77h"
+                    data-mapping="pathname"
+                    data-strict="0"
+                    data-reactions-enabled="1"
+                    data-emit-metadata="0"
+                    data-input-position="top"
+                    data-theme="preferred_color_scheme"
+                    data-lang="zh-CN"
+                    data-loading="lazy"
+                    crossorigin="anonymous"
+                    async>
+                  </script>
+                </div>
+              </section>
 
               <p class="post-back"><a href="/blog/">All writing</a></p>
             </footer>

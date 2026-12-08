@@ -175,3 +175,64 @@ if (copyButtons.length) {
     });
   }
 }
+
+// 6. Lightweight per-post like button backed by Abacus counter API.
+// ponytail: Abacus has no auth or decrement endpoint; localStorage prevents casual repeat clicks per browser.
+// Upgrade to a Cloudflare Worker / Supabase table if authenticated toggles or anti-bot limits are ever needed.
+const likeBtn = document.getElementById('like-button');
+if (likeBtn) {
+  const key = likeBtn.getAttribute('data-like-key');
+  const countEl = document.getElementById('like-count');
+  const promptEl = document.getElementById('like-prompt');
+  const subEl = document.getElementById('like-sub');
+  const storageKey = `blog-liked:${key}`;
+  const ns = 'jetteezhou-github-io';
+  const apiBase = `https://abacus.jasoncameron.dev`;
+  let count = null;
+  let liked = false;
+  try { liked = localStorage.getItem(storageKey) === '1'; } catch {}
+
+  const render = () => {
+    likeBtn.classList.toggle('is-liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    const lbl = likeBtn.querySelector('.like-label');
+    if (lbl) lbl.textContent = liked ? '已点赞' : '点赞';
+    if (countEl) countEl.textContent = count === null ? '—' : String(count);
+    if (liked && promptEl && subEl) {
+      promptEl.textContent = '感谢你的认可';
+      subEl.textContent = '欢迎在下方评论区继续交流，或阅读相关论文。';
+    }
+  };
+
+  render();
+
+  fetch(`${apiBase}/get/${ns}/${encodeURIComponent(key)}`)
+    .then((r) => (r.ok ? r.json() : r.status === 404 ? { value: 0 } : null))
+    .then((data) => {
+      if (data && typeof data.value === 'number') {
+        count = Math.max(data.value, liked ? 1 : 0);
+        render();
+      }
+    })
+    .catch(() => {
+      if (count === null) { count = liked ? 1 : 0; render(); }
+    });
+
+  likeBtn.addEventListener('click', () => {
+    if (liked) return;
+    liked = true;
+    count = (count === null ? 0 : count) + 1;
+    likeBtn.classList.add('just-liked');
+    try { localStorage.setItem(storageKey, '1'); } catch {}
+    render();
+    fetch(`${apiBase}/hit/${ns}/${encodeURIComponent(key)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && typeof data.value === 'number') {
+          count = data.value;
+          render();
+        }
+      })
+      .catch(() => {});
+  });
+}
