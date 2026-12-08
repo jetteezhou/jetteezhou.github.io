@@ -24,14 +24,6 @@ toc:
   - { id: ch4, label: "3D 蒸馏的五个工程陷阱" }
   - { id: ch5, label: "统计复盘与混杂揭盲" }
   - { id: ch6, label: "适用边界与前置检验" }
-cite: |-
-  @misc{zhou2026sla,
-    title  = {隐式 3D 监督的边界：SLA 本质上在解决什么问题？},
-    author = {Weijie Zhou},
-    year   = {2026},
-    month  = dec,
-    url    = {https://jetteezhou.github.io/blog/what-does-sla-actually-solve/}
-  }
 ---
 
 在具身智能社区里，[Spatial Forcing (SF)](https://arxiv.org/abs/2510.12276) 与其继任工作 [SLA（Spatial-Language-Action）](https://arxiv.org/abs/2611.08373) 提出了一条颇具吸引力的技术路线：在**训练期**将策略主干的中间视觉表征隐式对齐到冻结的 3D 基础模型（VGGT 或 OmniVGGT），在**推理期**彻底拆除教师。换言之，它承诺在不增加部署权重、显存与延迟的前提下，为 2D 策略注入 3D 空间理解。在 OpenVLA、$$\pi_0$$ 等纯视觉—语言—动作模型（VLA）上，这条路线确实带来了显著的成功率与数据效率提升。

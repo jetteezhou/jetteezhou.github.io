@@ -25,14 +25,6 @@ toc:
   - { id: ch5, label: "首帧消歧的上限验证" }
   - { id: ch6, label: "破局：把锚点做成一等接口" }
   - { id: ch7, label: "止损清单与开放问题" }
-cite: |-
-  @misc{zhou2026clean2random,
-    title  = {从干净桌面到杂乱场景：具身策略泛化掉点的本质与破局},
-    author = {Weijie Zhou},
-    year   = {2026},
-    month  = dec,
-    url    = {https://jetteezhou.github.io/blog/clean-to-random-generalization/}
-  }
 ---
 
 在具身操作基准测试中，**从干净桌面（Clean）到随机杂乱场景（Randomized）的零样本泛化**是最直观、也最令人困惑的落差之一。以主流双臂操作基准 **RoboTwin 2.0** 为例：遵循标准的 clean-only 后训练协议，模型在 50 项任务上仅使用每任务 50 条干净桌面演示做微调；评测时，随机场景在同一批任务上同时叠加约 10 个随机干扰物、1000 张未见墙面/桌面纹理、随机光照与 0–3 cm 随机桌高变化。从零训练的策略在干净场景可达 79%–82%，在随机场景却只有 7%–11%——随机泛化几乎完全依赖预训练先验与架构接口。

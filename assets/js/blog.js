@@ -184,7 +184,6 @@ if (likeBtn) {
   const key = likeBtn.getAttribute('data-like-key');
   const countEl = document.getElementById('like-count');
   const promptEl = document.getElementById('like-prompt');
-  const subEl = document.getElementById('like-sub');
   const storageKey = `blog-liked:${key}`;
   const ns = 'jetteezhou-github-io';
   const apiBase = `https://abacus.jasoncameron.dev`;
@@ -198,9 +197,8 @@ if (likeBtn) {
     const lbl = likeBtn.querySelector('.like-label');
     if (lbl) lbl.textContent = liked ? '已点赞' : '点赞';
     if (countEl) countEl.textContent = count === null ? '—' : String(count);
-    if (liked && promptEl && subEl) {
+    if (liked && promptEl) {
       promptEl.textContent = '感谢你的认可';
-      subEl.textContent = '欢迎在下方评论区继续交流，或阅读相关论文。';
     }
   };
 
@@ -235,4 +233,35 @@ if (likeBtn) {
       })
       .catch(() => {});
   });
+}
+
+// 7. Live GitHub star count badge on the Apexio Star pill (cached per session; degrades silently on rate limit).
+const starBtn = document.getElementById('star-button');
+if (starBtn) {
+  const repo = starBtn.getAttribute('data-github-repo');
+  const starCountEl = document.getElementById('star-count');
+  const cacheKey = `gh-stars:${repo}`;
+  const showStars = (n) => {
+    if (!starCountEl || typeof n !== 'number' || Number.isNaN(n)) return;
+    starCountEl.textContent = n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+    starCountEl.hidden = false;
+  };
+  let cached = null;
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw !== null) cached = Number(raw);
+  } catch {}
+  if (cached !== null && !Number.isNaN(cached)) {
+    showStars(cached);
+  } else if (repo) {
+    fetch(`https://api.github.com/repos/${repo}`, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && typeof d.stargazers_count === 'number') {
+          try { sessionStorage.setItem(cacheKey, String(d.stargazers_count)); } catch {}
+          showStars(d.stargazers_count);
+        }
+      })
+      .catch(() => {});
+  }
 }

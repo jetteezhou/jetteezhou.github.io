@@ -70,19 +70,28 @@
             {{ content }}
 
             {% assign like_slug = page.url | remove: '/blog/' | remove: '/' %}
+            {% assign apex = site.data.publications.apexio %}
             <section class="post-like-bar" aria-label="Article appreciation">
               <div class="post-like-copy">
                 <p class="post-like-title" id="like-prompt">觉得这篇技术笔记有启发？</p>
-                <p class="post-like-sub" id="like-sub">无需登录，点个赞让我知道哪类深度分析值得继续写。</p>
+                <p class="post-like-sub" id="like-sub">欢迎点赞或 Star Apexio 仓库；如有问题欢迎直接<a href="mailto:{{ site.email }}">发邮件交流</a>。</p>
               </div>
-              <button type="button" class="like-button" id="like-button" data-like-key="like-{{ like_slug }}" aria-pressed="false">
-                <svg class="like-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                <span class="like-label">点赞</span>
-                <span class="like-count" id="like-count" aria-live="polite">—</span>
-              </button>
+              <div class="post-like-actions">
+                <button type="button" class="like-button" id="like-button" data-like-key="like-{{ like_slug }}" aria-pressed="false">
+                  <svg class="like-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <span class="like-label">点赞</span>
+                  <span class="like-count" id="like-count" aria-live="polite">—</span>
+                </button>
+                {% if apex and apex.code %}
+                <a class="star-button" id="star-button" href="{{ apex.code }}" data-github-repo="Tencent-Hunyuan/Hy-Embodied-Apexio-1.0" target="_blank" rel="noopener" aria-label="Star Hy-Embodied-Apexio-1.0 on GitHub">
+                  <svg class="star-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span>Star</span>
+                  <span class="star-count" id="star-count" hidden></span>
+                </a>
+                {% endif %}
+              </div>
             </section>
 
-            {% assign apex = site.data.publications.apexio %}
             {% if apex %}
             <aside class="post-paper-rec" aria-labelledby="paper-rec-heading">
               <div class="paper-rec-head">
@@ -104,10 +113,11 @@
             {% endif %}
 
             <footer class="post-foot">
-              {% if page.cite %}
+              {% assign cite_bib = page.cite | default: apex.cite %}
+              {% if cite_bib %}
               <div class="post-cite">
                 <p class="post-cite-label">Cite this work</p>
-                <pre id="cite-bib"><code>{{ page.cite }}</code></pre>
+                <pre id="cite-bib"><code>{{ cite_bib }}</code></pre>
                 <span class="copy">
                   <button type="button" class="copy-button" command="--copy" commandfor="cite-bib" aria-label="Copy citation">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -117,31 +127,6 @@
                 </span>
               </div>
               {% endif %}
-
-              <section class="post-comments" id="comments" aria-labelledby="comments-heading">
-                <div class="comments-head">
-                  <h2 class="comments-title" id="comments-heading">Comments · 评论与讨论</h2>
-                  <a class="comments-ext" href="https://github.com/jetteezhou/jetteezhou.github.io/discussions" target="_blank" rel="noopener">GitHub Discussions ↗</a>
-                </div>
-                <div class="giscus-wrap">
-                  <script src="https://giscus.app/client.js"
-                    data-repo="jetteezhou/jetteezhou.github.io"
-                    data-repo-id="R_kgDOOJXbKA"
-                    data-category="Announcements"
-                    data-category-id="DIC_kwDOOJXbKM4DM77h"
-                    data-mapping="pathname"
-                    data-strict="0"
-                    data-reactions-enabled="1"
-                    data-emit-metadata="0"
-                    data-input-position="top"
-                    data-theme="preferred_color_scheme"
-                    data-lang="zh-CN"
-                    data-loading="lazy"
-                    crossorigin="anonymous"
-                    async>
-                  </script>
-                </div>
-              </section>
 
               <p class="post-back"><a href="/blog/">All writing</a></p>
             </footer>

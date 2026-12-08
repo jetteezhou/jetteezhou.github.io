@@ -53,6 +53,14 @@ apexio:
   code: "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0"
   hf: "https://huggingface.co/collections/tencent/hy-embodied-apexio-10"
   blog: "/blog/apexio-1-0/"
+  cite: |-
+    @techreport{hyembodiedapexio2026,
+      title       = {Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations},
+      author      = {Weijie Zhou and Yuyang Zhang and Zibo Zhang and Chengwei Zhu and Yufei Huang and Zeyu Huang and Yuchun Guo and Haitao Lin and Minghui Wang and Yubo Dong and Kaixuan Wang and Xingyu Zhou and Mingming Yu and Lingzhu Xiang and Lingchen and Yajuan Zhu and Yueyu Long and Yuchen Si and Zisheng Lu and He Zhang and Zhengyou Zhang},
+      institution = {Tencent Robotics X, Futian Laboratory, Tencent Hy Team},
+      year        = {2026},
+      url         = {https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0},
+    }
 
 # Prior core works that built the Cognition & Systems foundations leading into Hy-Embodied-Apexio-1.0
 main:
