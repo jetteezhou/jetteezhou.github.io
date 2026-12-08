@@ -273,5 +273,5 @@ toc:
 
 ## 延伸阅读与参考 {#sources}
 
-- 本系列姊妹篇技术长文：[从动作生成到持续自主：具身智能需要怎样的系统架构？](/blog/apexio-1-0/)（分层具身架构、目标隔离世界模型与真机连续运行实证）· [当 Agent 长出身体：从 Apexio × DeepSeek Harness 看通用 Agent 与具身智能的汇流](/blog/apexio-dsh/)（心智—身体接口契约、影子灰度验证与跨世界运行时推演）。
+- 本系列姊妹篇技术长文：[从动作生成到持续自主：具身智能需要怎样的系统架构？](/blog/apexio-1-0/)（分层具身架构、目标隔离世界模型与真机连续运行实证）· [当 Agent 长出身体：从 Apexio × DeepSeek Harness 看通用 Agent 与具身智能的汇流](/blog/apexio-dsh/)（心智—身体接口契约、影子灰度验证与跨世界运行时推演）· [从一枚 15 元的门磁出发：当互联网、联网终端与具身智能走向大一统](/blog/beyond-the-humanoid-island/)（打破拟人孤岛谬误，推演三界汇流与活体空间智能）。
 - 本文系统解剖的开源工程样本：[Hy-Embodied-Apexio-1.0 开源代码仓库](https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0) · [技术报告 PDF](https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0/blob/main/docs/Hy-Embodied-Apexio-1.0.pdf) · [系统架构与协议说明文档](https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0/blob/main/docs/architecture/overview_zh.md)。

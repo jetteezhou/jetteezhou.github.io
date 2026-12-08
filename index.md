@@ -63,6 +63,13 @@ layout: homepage
   <div class="entry-row">
   <span class="entry-date">2026.12</span>
   <div class="entry-body">
+  <div class="entry-title"><a href="/blog/beyond-the-humanoid-island/">从一枚 15 元的门磁出发：当互联网、联网终端与具身智能走向大一统</a></div>
+  <div class="entry-sub">Breaking the Humanoid Island Fallacy: why a 15-RMB door sensor points to the convergence of Internet agents, IoT terminals, and embodied robots as general physical glue—toward Living Ambient Intelligence. In Chinese, about 20 minutes.</div>
+  </div>
+  </div>
+  <div class="entry-row">
+  <span class="entry-date">2026.12</span>
+  <div class="entry-body">
   <div class="entry-title"><a href="/blog/apexio-stream-os/">从 Apexio 的 Stream 设计出发：VLA / WAM 时代的具身智能，究竟需要一套什么样的“操作系统”？</a></div>
   <div class="entry-sub">Starting from Apexio's out-of-band, step-indexed time-series bus: five first-principle systems laws for real-robot continuous autonomy, why classic robotics middleware breaks under probabilistic foundation models, and six kernel primitives for a next-generation Embodied OS. In Chinese, about 25 minutes.</div>
   </div>
