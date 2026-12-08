@@ -9,7 +9,7 @@ author: Weijie Zhou
 reading: "约 1.1 万字 · 25 分钟"
 cover: /assets/blog/apexio-stream-os/fig_09_protection_rings.webp
 cover_w: 1800
-cover_h: 1026
+cover_h: 1114
 lang: zh-CN
 tags:
   - Embodied OS
@@ -53,7 +53,7 @@ toc:
 - **第四堵墙：偶发故障不可取证、不可复现。** 软件工程有堆栈、核心转储和单元测试；而真机世界一旦出现偶发掉拍或误触发，相机视频、关节状态、模型推理耗时、控制仲裁结果与外部事件往往散落在四五套互不对齐的系统里。工程师无法回答最基本的一个问题：**“在第 $$N$$ 步那一瞬间，系统里究竟发生了什么？”**
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_01_four_real_world_walls.webp" alt="模型驱动机器人从实验室 Demo 走向真机连续运行时常撞的四堵系统墙" width="1800" height="866" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_01_four_real_world_walls.webp" alt="模型驱动机器人从实验室 Demo 走向真机连续运行时常撞的四堵系统墙" width="1800" height="1054" loading="lazy" decoding="async">
   <figcaption>图 1｜从短程受控 Demo 走向无人值守的连续自主，多数具身系统都会在四个位置集体撞墙：背压传导、因果断裂、决策过期与不可追溯。它们共同指向同一个本质缺口——面向概率大模型的具身操作系统运行时。</figcaption>
 </figure>
 
@@ -90,7 +90,7 @@ toc:
 </div>
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_02_bus_to_embodied_stream.webp" alt="传统操作系统总线五大职能与具身时序流总线两大关键演化的对照" width="1800" height="1162" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_02_bus_to_embodied_stream.webp" alt="传统操作系统总线五大职能与具身时序流总线两大关键演化的对照" width="1800" height="914" loading="lazy" decoding="async">
   <figcaption>图 2｜左：具身信息流完整继承了传统 OS 系统总线的五大骨架职能；右：为适配高频物理控制与跨步因果验证，它在物理位置上退居「旁路零背压」，在时间维度上进化为「按步索引的短期记忆流」。</figcaption>
 </figure>
 
@@ -109,7 +109,7 @@ toc:
 由此还能进一步立住两条极其干净的工程红线：**第一，控制平面必须彻底摆脱重型深度学习框架依赖**——控制微内核只讲轻量协议与数值结构，GPU 推理模型作为可重启、可独立部署的算力协处理器运行在单独进程里；**第二，故障边界严格单向隔离**——哪怕慢速大脑死锁、控制台断网、外设崩溃、甚至扇出枢纽整个重启，高频直连的身体闭环依然毫发无损，最坏情况下也会在策略超时瞬间无缝切入安全驻停。
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_03_dual_path_isolation.webp" alt="高频硬实时直连快环与旁路零背压扇出总线的双通路物理隔离架构" width="1800" height="1064" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_03_dual_path_isolation.webp" alt="高频硬实时直连快环与旁路零背压扇出总线的双通路物理隔离架构" width="1800" height="1014" loading="lazy" decoding="async">
   <figcaption>图 3｜系统法则一（双通路隔离）：上方硬实时快环完全绕过消息枢纽，下方所有慢环认知、操作台与外设退居零背压旁路。通过故障、算力与依赖三重硬隔离，确保下方任何异常都无法波及真机控制节拍。</figcaption>
 </figure>
 
@@ -123,7 +123,7 @@ toc:
 - **精细区分时序语义，并原生支持“流表对偶”**：来自单一物理时钟源的高频传感通道严格单调递增，支持按物理步号二分随机检索，且一旦步号回退即可自动判定为“新一轮会话重置”并清空旧窗；但来自多方写入的事件、指令，以及**异步延迟回传的世界模型预测**，其步号天生会交错到达，必须允许乱序写入而不误触发重置。同时，新节点或断线重连的客户端接入时，总线自动推送所有状态类通道的最新快照（Seed），让事件流与全局状态表天然统一。
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_04_working_memory_bus.webp" alt="按物理步号索引的环形短期工作记忆总线与流表对偶机制" width="1800" height="1086" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_04_working_memory_bus.webp" alt="按物理步号索引的环形短期工作记忆总线与流表对偶机制" width="1800" height="954" loading="lazy" decoding="async">
   <figcaption>图 4｜系统法则二（工作记忆总线）：用按物理步号索引的环形时间窗统一「流式推送」与「随机回溯」，同时支撑 1 秒跨步预测配对、异常瞬间 3 秒画面回看、零背压显式掉帧与新节点上线自动状态快照同步。</figcaption>
 </figure>
 
@@ -141,7 +141,7 @@ toc:
 3. **跨步成熟配对**：当 1 秒后真实观测抵达时，误差追踪器特意挑选**覆盖当前步的最老一条预测轨迹**（即拥有完整 1 秒因果视野的那次预测，而非上一帧刚做出的短视预测）进行比对。自运动、限幅、锁部位与待机驻停全部被如实纳入了物理前向模型，真正浮出水面的，就只剩下值得唤醒大脑的外界意外与接触异常。
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_05_proposal_vs_commit.webp" alt="世界模型预测原始提案导致的因果断裂与两阶段非阻塞已提交动作闭环对比" width="1800" height="1067" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_05_proposal_vs_commit.webp" alt="世界模型预测原始提案导致的因果断裂与两阶段非阻塞已提交动作闭环对比" width="1800" height="1054" loading="lazy" decoding="async">
   <figcaption>图 5｜系统法则三（提案 ≠ 提交）：先经确定性物理仲裁层产出唯一真实的「已提交动作」并立即驱动真机，再在旁路复用感知缓存预测已提交动作的物理后果，彻底打通世界模型在真实安全约束下的因果闭环。</figcaption>
 </figure>
 
@@ -156,7 +156,7 @@ toc:
 - **第三道防线：分级主权仲裁与高优先级锁道。** 系统把控制权排成清晰的优先级金字塔——人类操作员居于塔尖（享有急停主权与防覆写豁免），慢速认知大脑次之，外部扩展插件处于底层。一条铁律被焊死在控制仲裁层：**任何低优先级主控方，都绝对无法把身体从高优先级切出的安全驻停或急停状态里“解锁”出来。**
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_06_physical_concurrency.webp" alt="慢速认知大脑与高频物理身体并发竞态及三道并发控制防线" width="1800" height="864" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_06_physical_concurrency.webp" alt="慢速认知大脑与高频物理身体并发竞态及三道并发控制防线" width="1800" height="954" loading="lazy" decoding="async">
   <figcaption>图 6｜系统法则四（物理并发控制）：面对慢大脑 10 秒思考与身体 150 步推进之间的时间差，通过状态快照乐观锁、指令级事务校验与人类最高主权优先级仲裁，确保过期决策原子作废、安全防线永不被越权击穿。</figcaption>
 </figure>
 
@@ -171,7 +171,7 @@ toc:
 这意味着什么？意味着每一步从解析、锁等待、模型推理、通道仲裁到隐藏调度损耗的完整耗时瀑布，加上各进程按秒上报的“正常时绝不增长、增长即异常”的健康计数器，全都和相机画面、关节轨迹、预测误差钉死在同一个物理步号坐标上。**“跑一次昂贵的真机实验”，不再是一次性的演示消耗，而是同时沉淀出了四重资产：在线运行的事实、一秒定位掉拍元凶的单步因果取证现场、不动真机就能反复打磨算法的确定性回归测试集，以及未来反哺模型迭代的高纯度时空数据。**
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_07_unified_log_spine.webp" alt="统一时序因果流脊椎同时支撑全量录制、单步因果取证、确定性回放与零风险外设扩展" width="1800" height="906" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_07_unified_log_spine.webp" alt="统一时序因果流脊椎同时支撑全量录制、单步因果取证、确定性回放与零风险外设扩展" width="1800" height="944" loading="lazy" decoding="async">
   <figcaption>图 7｜系统法则五（在线离线同构与无侵入扩展）：将运行流变成全系统唯一的数据脊椎，使每一次真机运转同步转化为零侵入录制、跨模态单步因果取证、离线确定性回归环境以及最小权限的硬件外设生态。</figcaption>
 </figure>
 
@@ -189,7 +189,7 @@ toc:
 4. **系统生命周期从“部署即终点”转变为“运行即数据飞轮”。** 经典控制算法调好参数往往可以固化运行多年；但模型驱动的具身智能天生需要在真实物理世界里持续收集高惊喜度长尾案例、人工接管轨迹和影子模式对照账本，再回灌进下一轮后训练。如果在线运行流、故障诊断、离线回放和训练数据之间是四套割裂的系统，数据飞轮就永远转不起来。
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_08_paradigm_shift.webp" alt="传统确定性算法中间件与模型驱动具身操作系统在四重底层假设上的范式差异" width="1800" height="1013" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_08_paradigm_shift.webp" alt="传统确定性算法中间件与模型驱动具身操作系统在四重底层假设上的范式差异" width="1800" height="1024" loading="lazy" decoding="async">
   <figcaption>图 8｜核心计算物种从「确定性算法」切换为「概率性基础模型」后，传统机器人中间件的四条底层假设同时失效。下一代基础设施必须把模型隔离、跨尺度并发、短期工作记忆与数据飞轮直接下沉为原生内核能力。</figcaption>
 </figure>
 
@@ -217,7 +217,7 @@ toc:
 在这套四层保护环里，越往外，智能越开放、迭代越快、越拥抱前沿模型与数字生态；越往内，频率越高、代码越克制、确定性越强、安全主权越不可动摇。**大脑和小脑可以像插拔显卡与应用程序一样不断升级换代，但 Ring 0 与 Ring 1 铸成的“身体微内核”必须稳如磐石。**
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_09_protection_rings.webp" alt="具身操作系统的四层时间尺度保护环架构图" width="1800" height="1026" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_09_protection_rings.webp" alt="具身操作系统的四层时间尺度保护环架构图" width="1800" height="1114" loading="lazy" decoding="async">
   <figcaption>图 9｜具身操作系统的第一内核原语（时间尺度保护环）：将大模型隔离在 Ring 2 与 Ring 3，由零神经网络依赖的 Ring 1 身体仲裁微内核与 Ring 0 反射固件牢牢守住物理提交主权与确定性安全底线。</figcaption>
 </figure>
 
@@ -239,7 +239,7 @@ toc:
 - **原语六 · WAL 式四位一体时空日志（Write-Ahead Embodied Log）**：像现代数据库的预写日志（WAL）决定整个存储引擎的可靠性与可恢复性一样，具身 OS 的统一时序流同时承托在线运行、单步因果取证、无真机影子模式（Shadow Mode）灰度对照，以及高惊喜度长尾案例向后训练管线的自动回灌。
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_10_six_kernel_primitives.webp" alt="从经典操作系统原语到未来模型驱动具身操作系统六大内核原语的完整映射" width="1800" height="833" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_10_six_kernel_primitives.webp" alt="从经典操作系统原语到未来模型驱动具身操作系统六大内核原语的完整映射" width="1800" height="934" loading="lazy" decoding="async">
   <figcaption>图 10｜下一代具身操作系统（Embodied OS）的六大内核原语总览：将经典计算机系统的保护环、中断控制器、共享记忆、并发租约、提交隔离与预写日志，系统性地重构为适配物理世界与基础模型的底层原语。</figcaption>
 </figure>
 
@@ -253,7 +253,7 @@ toc:
 4. **第四块拼图：沉淀出模型无关、本体无关的「具身系统调用标准（POSIX for Bodies）」。** 在第一代心智—身体接口里，慢大脑与身体之间仍主要依赖预定义的封闭技能目录和少量离散控制原语，遇到目录之外的长尾状况（比如一只倒扣或侧躺的杯子）便显得捉襟见肘。未来最具产业爆发力的战场，是把这套“身体接口（Body ABI）”做厚、做标准：向下支持开放词汇叠加空间锚点、轨迹提示或目标参考视图，由快认知层在子目标边界一次性编译为高频潜空间表征，零延迟增量地驱动动作生成；向上统一多维物理证据与多租户安全监督契约——让任意一款数字世界的通用 Agent，都能像调用 POSIX 系统调用一样，安全、标准化地租用不同形态的物理身体。
 
 <figure>
-  <img src="/assets/blog/apexio-stream-os/fig_11_four_missing_pieces.webp" alt="从第一代具身运行时走向成熟通用具身操作系统的四条深水区演进轴线" width="1800" height="1044" loading="lazy" decoding="async">
+  <img src="/assets/blog/apexio-stream-os/fig_11_four_missing_pieces.webp" alt="从第一代具身运行时走向成熟通用具身操作系统的四条深水区演进轴线" width="1800" height="1064" loading="lazy" decoding="async">
   <figcaption>图 11｜面向未来 3–5 年的深水区攻关路线：在控制核与零拷贝底座、层次化记忆金字塔、全身自由度并发调度以及通用 Body ABI 四条轴线上，第一代验证型运行时仍有巨大的演进空间。</figcaption>
 </figure>
 
